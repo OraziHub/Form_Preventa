@@ -1045,12 +1045,12 @@
         </div>
 
         <div class="price-line">
-          <label for="selectDescuento" class="price-line-label">Descuento (%)</label>
+          <label for="selectDescuento" class="price-line-label">Descuento 0 (%)</label>
           <select id="selectDescuento" class="discount-select">
             <option value="0">Sin descuento (0%)</option>
             <option value="5">5% OFF</option>
             <option value="10">10% OFF</option>
-            <option value="15">15% OFF</option>
+            <option id="nova" value="15">OFF</option>
           </select>
         </div>
 
@@ -1266,23 +1266,25 @@
     });
 
     function renderDiscountOptions(descuentosArr) {
-      const prevVal = selectDescuento.value;
-      const opciones = (Array.isArray(descuentosArr) && descuentosArr.length === 3)
-        ? descuentosArr
-        : [5, 10, 15];
+  const prevVal = selectDescuento.value;
+  const opciones = (Array.isArray(descuentosArr) && descuentosArr.length === 3)
+    ? descuentosArr
+    : [5, 10, 15];
 
-      selectDescuento.innerHTML = `
-        <option value="0">Sin descuento (0%)</option>
-        ${opciones.map(d => `<option value="${Number(d)}">${Number(d)}% OFF</option>`).join('')}
-      `;
+  selectDescuento.innerHTML = `
+    <option value="0">Sin descuento (0%)</option>
+    ${opciones
+      .filter(d => Number(d) !== 15)
+      .map(d => `<option value="${Number(d)}">${Number(d)}% OFF</option>`)
+      .join('')}
+  `;
 
-      if ([0, ...opciones.map(Number)].includes(Number(prevVal))) {
-        selectDescuento.value = prevVal;
-      } else {
-        selectDescuento.value = "0";
-      }
-    }
-
+  if ([0, ...opciones.map(Number).filter(d => d !== 15)].includes(Number(prevVal))) {
+    selectDescuento.value = prevVal;
+  } else {
+    selectDescuento.value = "0";
+  }
+}
     function renderBebidaIncluidaOptions(bebidasBot) {
       const prevVal = selectBebidaIncluida.value;
       if (!bebidasBot || bebidasBot.length === 0) {
