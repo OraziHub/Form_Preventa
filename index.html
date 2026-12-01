@@ -194,7 +194,7 @@
       gap: 4px;
     }
 
-    .section-title, .section-title-editar  {
+    .section-title, .section-title-editar {
       font-size: 0.95rem;
       font-weight: 800;
       text-transform: uppercase;
@@ -205,7 +205,7 @@
       color: #f67300;
     }
     .section-title-editar {
-      color:#868686!important;
+      color: #868686 !important;
     }
 
     .section-subtitle {
@@ -314,6 +314,39 @@
 
     .accordion-card.open .accordion-body {
       display: flex;
+    }
+
+    /* Caja Destacada Bebida Incluida */
+    .included-drink-box {
+      background: var(--color-primary-light);
+      border: 1px solid #c3d9cc;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .included-drink-box label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drink-select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1.5px solid var(--color-primary);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--color-text-main);
+      outline: none;
+      cursor: pointer;
     }
 
     /* Lista de Productos */
@@ -914,11 +947,40 @@
         </div>
       </section>
 
-      <!-- 1. PRODUCTOS - OPCIONALES (COLAPSADA POR DEFECTO) -->
+      <!-- 1. SECCIÓN BEBIDAS (COLAPSADA POR DEFECTO) -->
+      <section class="card accordion-card" id="accordionBebidasCard">
+        <div class="accordion-header" data-target="accordionBebidasCard">
+          <div class="section-header">
+            <h2 class="section-title"><i data-lucide="wine" style="width:18px;height:18px;"></i> Bebidas</h2>
+            <p class="section-subtitle">Elegí la bebida incluida y sumá botellas adicionales.</p>
+          </div>
+          <span class="accordion-toggle-btn">
+            <span class="toggle-label">Ver</span>
+            <i data-lucide="chevron-down" class="accordion-chevron" style="width:16px;height:16px;"></i>
+          </span>
+        </div>
+
+        <div class="accordion-body">
+          <div class="included-drink-box">
+            <label for="selectBebidaIncluida">
+              <i data-lucide="check-circle-2" style="width:16px;height:16px;"></i>
+              Bebida incluida
+            </label>
+            <select id="selectBebidaIncluida" class="drink-select">
+              <option value="">Cargando variedades...</option>
+            </select>
+          </div>
+
+          <p class="section-subtitle" style="margin-top:4px;">También podés sumar botellas adicionales (costo extra por unidad):</p>
+          <div class="product-list" id="listBebidasExtras"></div>
+        </div>
+      </section>
+
+      <!-- 2. PRODUCTOS - OPCIONALES (SOLO PREFIJO OPT) -->
       <section class="card accordion-card" id="accordionOpcionalesCard">
         <div class="accordion-header" data-target="accordionOpcionalesCard">
           <div class="section-header">
-            <h2 class="section-title"><i data-lucide="groceries" style="width:18px;height:18px;"></i> Sumar Opcionales</h2>
+            <h2 class="section-title"><i data-lucide="plus-circle" style="width:18px;height:18px;"></i> Sumar Opcionales</h2>
             <p class="section-subtitle">Podés sumar extras opcionales a cada bolsa.</p>
           </div>
           <span class="accordion-toggle-btn">
@@ -933,7 +995,7 @@
         </div>
       </section>
 
-      <!-- 2. TURMA BAG - BOLSA MULTIUSO (COLAPSADA POR DEFECTO) -->
+      <!-- 3. TURMA BAG - BOLSA MULTIUSO (COLAPSADA POR DEFECTO) -->
       <section class="card accordion-card" id="accordionBolsaCard">
         <div class="accordion-header" data-target="accordionBolsaCard">
           <div class="section-header">
@@ -952,7 +1014,7 @@
         </div>
       </section>
 
-      <!-- 3. PRODUCTOS - CONTENIDO BOLSA (COLAPSADA POR DEFECTO) -->
+      <!-- 4. PRODUCTOS - CONTENIDO BOLSA (COLAPSADA POR DEFECTO) -->
       <section class="card accordion-card" id="accordionContenidoCard">
         <div class="accordion-header" data-target="accordionContenidoCard">
           <div class="section-header">
@@ -970,7 +1032,7 @@
         </div>
       </section>
 
-      <!-- 4. CÁLCULO DE PRECIOS Y CANTIDAD DE UNIDADES PEDIDAS -->
+      <!-- 5. CÁLCULO DE PRECIOS Y CANTIDAD DE UNIDADES PEDIDAS -->
       <section class="pricing-box">
         <div class="price-line">
           <span class="price-line-label">Precio por Turma Bag</span>
@@ -1003,7 +1065,7 @@
         </div>
       </section>
 
-      <!-- 5. CONTACTO (ABIERTA POR DEFECTO) -->
+      <!-- 6. CONTACTO (ABIERTA POR DEFECTO) -->
       <section class="card">
         <div class="section-header">
           <h2 class="section-title"><i data-lucide="building-2" style="width:18px;height:18px;"></i> Contacto</h2>
@@ -1043,6 +1105,11 @@
         <div class="field-group">
           <label for="inputSolicitadoA">Pedido solicitado a... *</label>
           <textarea id="inputSolicitadoA" rows="2" placeholder="Nombre del vendedor o referente comercial" required></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="inputObservaciones">Observaciones</label>
+          <textarea id="inputObservaciones" rows="2" placeholder="Aclaraciones adicionales sobre la entrega, facturación o personalización (opcional)"></textarea>
         </div>
 
         <span class="sep"></span>
@@ -1166,6 +1233,7 @@
 
     const statusDot = document.getElementById('statusDot');
     const statusLabel = document.getElementById('statusLabel');
+    const selectBebidaIncluida = document.getElementById('selectBebidaIncluida');
     const selectDescuento = document.getElementById('selectDescuento');
     const inputCantUnidades = document.getElementById('inputCantUnidades');
     const inputOrganizacion = document.getElementById('inputOrganizacion');
@@ -1175,6 +1243,7 @@
     const inputFechaEntrega = document.getElementById('inputFechaEntrega');
     const inputSolicitadoA = document.getElementById('inputSolicitadoA');
     const inputFormaPago = document.getElementById('inputFormaPago');
+    const inputObservaciones = document.getElementById('inputObservaciones');
     const orderModal = document.getElementById('orderModal');
     const receiptFileInput = document.getElementById('receiptFileInput');
 
@@ -1211,6 +1280,22 @@
         selectDescuento.value = prevVal;
       } else {
         selectDescuento.value = "0";
+      }
+    }
+
+    function renderBebidaIncluidaOptions(bebidasBot) {
+      const prevVal = selectBebidaIncluida.value;
+      if (!bebidasBot || bebidasBot.length === 0) {
+        selectBebidaIncluida.innerHTML = `<option value="Sin bebida">Sin variedades cargadas</option>`;
+        return;
+      }
+
+      selectBebidaIncluida.innerHTML = bebidasBot
+        .map(b => `<option value="${b.id} - ${b.nombre}">${b.nombre}</option>`)
+        .join('') + `<option value="Sin bebida incluida">Sin bebida incluida</option>`;
+
+      if (prevVal && Array.from(selectBebidaIncluida.options).some(o => o.value === prevVal)) {
+        selectBebidaIncluida.value = prevVal;
       }
     }
 
@@ -1259,6 +1344,9 @@
             cant: p.seccion === 'CONTENIDO_BOLSA' ? 1 : 0
           }));
 
+          const bebidasBot = state.productos.filter(p => String(p.id).toUpperCase().startsWith('BOT'));
+          renderBebidaIncluidaOptions(bebidasBot);
+
           state.pedidos = json.pedidos || [];
 
           statusDot.className = 'status-dot online';
@@ -1273,22 +1361,35 @@
       renderOrders();
     }
 
-    function formatImageUrl(url) {
+function formatImageUrl(url) {
       const placeholder = 'https://placehold.co/120x120/e8f3ee/1b4332?text=Turma';
       if (!url) return placeholder;
       const cleanUrl = String(url).trim();
       if (!cleanUrl) return placeholder;
+
+      // Extraer ID si es un enlace de Google Drive / Google User Content
       if (cleanUrl.includes('drive.google.com') || cleanUrl.includes('googleusercontent.com')) {
-        const idMatch = cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || cleanUrl.match(/id=([a-zA-Z0-9_-]+)/);
-        if (idMatch && idMatch[1]) return `https://drive.google.com/thumbnail?id=${idMatch[1]}&sz=w800`;
+        const idMatch =
+          cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) ||
+          cleanUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+        if (idMatch && idMatch[1]) {
+          return `https://lh3.googleusercontent.com/d/${idMatch[1]}=w800`;
+        }
       }
+
+      // Si en la celda pegaste solo el ID de Drive (sin http)
+      if (!cleanUrl.startsWith('http') && !cleanUrl.startsWith('/') && /^[a-zA-Z0-9_-]{20,}$/.test(cleanUrl)) {
+        return `https://lh3.googleusercontent.com/d/${cleanUrl}=w800`;
+      }
+
       return cleanUrl;
     }
 
     function renderAllSections() {
       const contenido = state.productos.filter(p => p.seccion === 'CONTENIDO_BOLSA');
-      const opcionales = state.productos.filter(p => p.seccion === 'OPCIONALES');
-      const bolsaMultiuso = state.productos.filter(p => p.seccion === 'BOLSA_MULTIUSO');
+      const bebidasBot = state.productos.filter(p => String(p.id).toUpperCase().startsWith('BOT'));
+      const opcionalesOpt = state.productos.filter(p => String(p.id).toUpperCase().startsWith('OPT'));
+      const bolsaMultiuso = state.productos.filter(p => p.seccion === 'BOLSA_MULTIUSO' && !String(p.id).toUpperCase().startsWith('BOT') && !String(p.id).toUpperCase().startsWith('OPT'));
 
       // 0. VITRINA INFORMATIVA
       document.getElementById('showcaseContenidoBolsa').innerHTML = contenido.map(p => `
@@ -1324,7 +1425,7 @@
         </div>
       `).join('');
 
-      // 2. OPCIONALES y 3. BOLSA MULTIUSO
+      // Renderizador común para ítems con precio adicional (BOT-*, OPT-*, BOLSA_MULTIUSO)
       const renderExtraItem = (p) => `
         <div class="product-item ${p.cant > 0 ? 'selected-opt' : ''}">
           <div class="prod-main">
@@ -1347,7 +1448,13 @@
         </div>
       `;
 
-      document.getElementById('listOpcionales').innerHTML = opcionales.map(renderExtraItem).join('');
+      // 2. BEBIDAS ADICIONALES (ID prefijo BOT)
+      document.getElementById('listBebidasExtras').innerHTML = bebidasBot.map(renderExtraItem).join('');
+
+      // 3. SUMAR OPCIONALES (ID prefijo OPT)
+      document.getElementById('listOpcionales').innerHTML = opcionalesOpt.map(renderExtraItem).join('');
+
+      // 4. OPCIONALES DE LA BOLSA
       document.getElementById('listBolsaMultiuso').innerHTML = bolsaMultiuso.map(renderExtraItem).join('');
 
       if (window.lucide) lucide.createIcons();
@@ -1383,7 +1490,7 @@
       const subtotalConImprevistos = costoBaseBolsa + montoImprevistos;
       const precioBagBase = Math.round(subtotalConImprevistos * (1 + (state.porcentajeGanancia / 100)));
 
-      // 3. Suma de Precios de Opcionales + Bolsa Multiuso seleccionados
+      // 3. Suma de Precios de Opcionales (OPT-*), Bebidas Extras (BOT-*) y Bolsa Multiuso seleccionados
       const sumaOpcionales = state.productos
         .filter(p => p.seccion !== 'CONTENIDO_BOLSA')
         .reduce((acc, p) => acc + (p.precio * p.cant), 0);
@@ -1443,7 +1550,8 @@
       inputEmail,
       inputFechaEntrega,
       inputSolicitadoA,
-      inputFormaPago
+      inputFormaPago,
+      inputObservaciones
     ].forEach(el => {
       el.addEventListener('input', recalculateTotals);
     });
@@ -1484,16 +1592,22 @@
       const fechaEntrega = formatFechaArg(inputFechaEntrega.value.trim());
       const solicitadoA = inputSolicitadoA.value.trim();
       const formaPago = inputFormaPago.value.trim();
+      const observaciones = inputObservaciones.value.trim();
+      const bebidaIncluida = selectBebidaIncluida.value || 'Sin bebida incluida';
 
-      const contenidoList = state.productos
+      const contenidoItems = state.productos
         .filter(p => p.seccion === 'CONTENIDO_BOLSA' && p.cant > 0)
         .map(p => `${p.cant}x ${p.nombre}`);
+      
+      const detalleContenido = [
+        `Bebida incluida: ${bebidaIncluida}`,
+        ...contenidoItems
+      ].join(', ');
 
       const opcionalesList = state.productos
         .filter(p => p.seccion !== 'CONTENIDO_BOLSA' && p.cant > 0)
         .map(p => `${p.cant}x ${p.nombre} ($${(p.cant * p.precio).toLocaleString('es-AR')})`);
 
-      const detalleContenido = contenidoList.join(', ');
       const detalleOpcionales = opcionalesList.length > 0 ? opcionalesList.join(', ') : 'Sin opcionales';
 
       const orderId = 'TB-' + Math.floor(1000 + Math.random() * 9000);
@@ -1516,7 +1630,8 @@
         detalleContenido,
         detalleOpcionales,
         fechaEntrega,
-        solicitadoA
+        solicitadoA,
+        observaciones
       };
 
       document.getElementById('btnSubmitText').textContent = 'Enviando pedido...';
@@ -1532,9 +1647,10 @@
         <strong>Fecha de Entrega Estimada:</strong> ${fechaEntrega}<br>
         <strong>Pedido solicitado a:</strong> ${solicitadoA}<br>
         <strong>Forma de Pago:</strong> ${formaPago}<br>
+        ${observaciones ? `<strong>Observaciones:</strong> ${observaciones}<br>` : ''}
         <hr style="margin:8px 0;border:none;border-top:1px solid var(--color-border);">
         <strong>Contenido por Bolsa:</strong><br>${detalleContenido}<br><br>
-        <strong>Opcionales por Bolsa:</strong><br>${detalleOpcionales}<br>
+        <strong>Opcionales y Bebidas Extra por Bolsa:</strong><br>${detalleOpcionales}<br>
         <hr style="margin:8px 0;border:none;border-top:1px solid var(--color-border);">
         <strong>Precio Turma Bag Base:</strong> $${precioBagBase.toLocaleString('es-AR')}<br>
         <strong>Precio Turma Bag c/Opcionales:</strong> $${precioBagConOpcionales.toLocaleString('es-AR')}<br>
@@ -1548,9 +1664,11 @@
                     `*Contacto:* ${encodeURIComponent(nombreApellido)} (${encodeURIComponent(telefono)})%0A` +
                     `*Entrega Estimada:* ${encodeURIComponent(fechaEntrega)}%0A` +
                     `*Solicitado a:* ${encodeURIComponent(solicitadoA)}%0A` +
+                    `*Bebida Incluida:* ${encodeURIComponent(bebidaIncluida)}%0A` +
                     `*Cantidad:* ${cantUnidades} unidades%0A` +
                     `*Descuento:* ${descuentoPorcentaje}%%0A` +
-                    `*Opcionales:* ${encodeURIComponent(detalleOpcionales)}%0A` +
+                    `*Opcionales / Extras:* ${encodeURIComponent(detalleOpcionales)}%0A` +
+                    (observaciones ? `*Observaciones:* ${encodeURIComponent(observaciones)}%0A` : '') +
                     `*Total a Abonar:* $${totalAbonar.toLocaleString('es-AR')}`;
 
       document.getElementById('btnWaLink').href = `https://wa.me/?text=${msgWa}`;
@@ -1567,7 +1685,8 @@
         comprobanteUrl: '',
         detalleOpcionales,
         fechaEntrega,
-        solicitadoA
+        solicitadoA,
+        observaciones
       });
 
       orderModal.classList.add('active');
@@ -1576,6 +1695,9 @@
       state.productos.forEach(p => {
         p.cant = p.seccion === 'CONTENIDO_BOLSA' ? 1 : 0;
       });
+      if (selectBebidaIncluida.options.length > 0) {
+        selectBebidaIncluida.selectedIndex = 0;
+      }
       selectDescuento.value = '0';
       inputCantUnidades.value = '1';
       inputOrganizacion.value = '';
@@ -1585,6 +1707,7 @@
       inputFechaEntrega.value = '';
       inputSolicitadoA.value = '';
       inputFormaPago.value = '';
+      inputObservaciones.value = '';
 
       renderAllSections();
       renderOrders();
@@ -1638,6 +1761,7 @@
             <div class="order-item-total">$ ${Number(p.totalAbonar).toLocaleString('es-AR')}</div>
           </div>
           <div style="font-size:0.82rem;color:var(--color-text-muted);"><strong>Opcionales:</strong> ${p.detalleOpcionales}</div>
+          ${p.observaciones ? `<div style="font-size:0.8rem;color:var(--color-text-muted);"><strong>Obs.:</strong> ${p.observaciones}</div>` : ''}
           <div class="receipt-upload-box">
             ${chipsComprobantes}
             <button type="button" class="btn-upload-receipt" onclick="triggerReceiptUpload('${p.orderId}')">
