@@ -323,7 +323,7 @@
       border-radius: var(--radius-md);
       padding: 12px;
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
       gap: 6px;
     }
 
@@ -337,7 +337,7 @@
     }
 
     .drink-select {
-      width: 100%;
+      width: 68%;
       padding: 10px 12px;
       font-size: 0.92rem;
       font-weight: 700;
@@ -980,7 +980,7 @@
       <section class="card accordion-card" id="accordionOpcionalesCard">
         <div class="accordion-header" data-target="accordionOpcionalesCard">
           <div class="section-header">
-            <h2 class="section-title"><i data-lucide="plus-circle" style="width:18px;height:18px;"></i> Sumar Opcionales</h2>
+            <h2 class="section-title"><i data-lucide="plus-circle" style="width:18px;height:18px;"></i>Opcionales</h2>
             <p class="section-subtitle">Podés sumar extras opcionales a cada bolsa.</p>
           </div>
           <span class="accordion-toggle-btn">
@@ -1292,7 +1292,7 @@
 
       selectBebidaIncluida.innerHTML = bebidasBot
         .map(b => `<option value="${b.id} - ${b.nombre}">${b.nombre}</option>`)
-        .join('') + `<option value="Sin bebida incluida">Sin bebida incluida</option>`;
+        .join('') + `<option value="Sin bebida incluida"> A definir más adelante </option>`;
 
       if (prevVal && Array.from(selectBebidaIncluida.options).some(o => o.value === prevVal)) {
         selectBebidaIncluida.value = prevVal;
