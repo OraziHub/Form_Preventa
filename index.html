@@ -1274,7 +1274,7 @@
   selectDescuento.innerHTML = `
     <option value="0">Sin descuento (0%)</option>
     ${opciones
-      .filter(d => Number(d) !== 15)
+      //.filter(d => Number(d) !== 15)
       .map(d => `<option value="${Number(d)}">${Number(d)}% OFF</option>`)
       .join('')}
   `;
