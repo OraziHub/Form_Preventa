@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Comanda de Producción — Turma Bag</title>
+  <title>Comandita de Producción — Turma Bag</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,10 +182,11 @@
     }
 
     .tab-btn.active {
-      background: var(--color-card-bg);
-      color: var(--color-primary);
-      box-shadow: 0 2px 6px rgba(27, 67, 50, 0.08);
+    background: var(--color-primary);
+    color: var(--color-accent-light);
+    box-shadow: 0 2px 6px rgba(27, 67, 50, 0.08);
     }
+    
 
     .tab-count-pill {
       font-size: 0.7rem;
@@ -194,6 +195,7 @@
       border-radius: 999px;
       background: rgba(27, 67, 50, 0.1);
       color: var(--color-primary);
+      display: none;
     }
 
     .tab-pane {
@@ -319,6 +321,7 @@
       padding: 3px 7px;
       border-radius: 6px;
       background: var(--color-primary-light);
+      color: gray;
     }
 
     .item-name {
@@ -345,7 +348,6 @@
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
-      background: #fef3c7;
     }
 
     .done-mini-badge {
@@ -547,12 +549,6 @@
       border-color: #fde68a;
     }
 
-    .estado-terminado {
-      background-color: #e0f2fe;
-      color: #075985;
-      border-color: #bae6fd;
-    }
-
     .estado-listo {
       background-color: #dcfce7;
       color: #166534;
@@ -704,6 +700,15 @@
     }
 
     @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    .sep {
+      border-top: 1px dashed lightgray;
+      margin: 10px 6px;
+    }
+    .sepv {
+      border-left: 1px solid #5c6b638f;
+      margin: 8px 0px;
+    }
   </style>
 </head>
 <body>
@@ -715,7 +720,7 @@
           <i data-lucide="clipboard-list" style="width:22px;height:22px;"></i>
         </div>
         <div>
-          <h1 class="brand-title">Comanda — Turma Bag</h1>
+          <h1 class="brand-title">Comandita — Turma Bag</h1>
           <div class="brand-sub">Control de Producción y Desglose por Pedido</div>
         </div>
       </div>
@@ -732,18 +737,21 @@
         <span class="metric-val" id="totalBagsCount">0</span>
       </div>
       <div class="metric-card">
-        <span class="metric-label"><i data-lucide="package" style="width:14px;height:14px;"></i> Items Totales</span>
-        <span class="metric-val" id="totalItemsCount">0</span>
+        <span class="metric-label"><i data-lucide="package" style="width:14px;height:14px;"></i> Pendientes / Todos los Productos</span>
+        <span>
+        <span class="metric-val" id="totalPendingCount" style="color:#b45309;">0</span> de <span class="metric-val" id="totalItemsCount">0</span>
+        </span>
       </div>
-      <div class="metric-card">
+      <div class="metric-card" style="display: none";>
         <span class="metric-label"><i data-lucide="clock" style="width:14px;height:14px;"></i> Pendientes de Hacer</span>
         <span class="metric-val" id="totalPendingCount" style="color:#b45309;">0</span>
       </div>
-      <div class="metric-card">
+      <div class="metric-card" style="display: none";>
         <span class="metric-label"><i data-lucide="layers" style="width:14px;height:14px;"></i> Ítems Diferentes</span>
         <span class="metric-val" id="totalVarieties">0</span>
       </div>
     </section>
+    <span class="sep"></span>
 
     <!-- PESTAÑAS DE NAVEGACIÓN -->
     <nav class="tabs-nav">
@@ -767,6 +775,7 @@
         Bolso
         <span class="tab-count-pill" id="countPill-bolso">0</span>
       </button>
+      <span class="sepv"></span>
       <button type="button" class="tab-btn" id="tabBtn-detallePedido" onclick="switchTab('detallePedido')">
         <i data-lucide="list-checks" style="width:15px;height:15px;"></i>
         Por Pedido
@@ -787,7 +796,6 @@
             <option value="PENDIENTES">Pendientes (Sin Hacer / En proceso)</option>
             <option value="Sin Hacer">Sin Hacer</option>
             <option value="En proceso">En proceso</option>
-            <option value="Terminado">Terminado</option>
             <option value="Listo para Entregar">Listo para Entregar</option>
           </select>
         </div>
@@ -802,6 +810,8 @@
           </select>
         </div>
       </div>
+    <span class="sep"></span>
+
       <div class="products-list" id="list-productos">
         <div class="loading-state">
           <i data-lucide="loader" style="width:28px;height:28px;animation:spin 1.5s linear infinite;"></i>
@@ -824,7 +834,6 @@
             <option value="PENDIENTES">Pendientes (Sin Hacer / En proceso)</option>
             <option value="Sin Hacer">Sin Hacer</option>
             <option value="En proceso">En proceso</option>
-            <option value="Terminado">Terminado</option>
             <option value="Listo para Entregar">Listo para Entregar</option>
           </select>
         </div>
@@ -839,6 +848,8 @@
           </select>
         </div>
       </div>
+    <span class="sep"></span>
+
       <div class="products-list" id="list-opcionales"></div>
     </div>
 
@@ -856,7 +867,6 @@
             <option value="PENDIENTES">Pendientes (Sin Hacer / En proceso)</option>
             <option value="Sin Hacer">Sin Hacer</option>
             <option value="En proceso">En proceso</option>
-            <option value="Terminado">Terminado</option>
             <option value="Listo para Entregar">Listo para Entregar</option>
           </select>
         </div>
@@ -871,6 +881,8 @@
           </select>
         </div>
       </div>
+    <span class="sep"></span>
+
       <div class="products-list" id="list-bebidas"></div>
     </div>
 
@@ -888,7 +900,6 @@
             <option value="PENDIENTES">Pendientes (Sin Hacer / En proceso)</option>
             <option value="Sin Hacer">Sin Hacer</option>
             <option value="En proceso">En proceso</option>
-            <option value="Terminado">Terminado</option>
             <option value="Listo para Entregar">Listo para Entregar</option>
           </select>
         </div>
@@ -903,6 +914,8 @@
           </select>
         </div>
       </div>
+    <span class="sep"></span>
+
       <div class="products-list" id="list-bolso"></div>
     </div>
 
@@ -920,7 +933,6 @@
             <option value="PENDIENTES">Pendientes (Sin Hacer / En proceso)</option>
             <option value="Sin Hacer">Sin Hacer</option>
             <option value="En proceso">En proceso</option>
-            <option value="Terminado">Terminado</option>
             <option value="Listo para Entregar">Listo para Entregar</option>
           </select>
         </div>
@@ -935,6 +947,8 @@
           </select>
         </div>
       </div>
+    <span class="sep"></span>
+
       <div class="products-list" id="detallePorPedidoContainer"></div>
     </div>
 
@@ -962,7 +976,7 @@
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFyHJILiMFflMc-mB3oKaR2gFO7OQwJC64YdjRBZ2GE8mrL8b7haf0wGVBtzu4QD9P/exec";
 
-    const ESTADOS_LIST = ["Sin Hacer", "En proceso", "Terminado", "Listo para Entregar"];
+    const ESTADOS_LIST = ["Sin Hacer", "En proceso", "Listo para Entregar"];
 
     // Definición exacta de grupos por ID de Producto
     const CATEGORY_RULES = {
@@ -1089,7 +1103,6 @@
     function normalizeEstado(raw) {
       const s = normalizeStr(raw);
       if (s === "en proceso") return "En proceso";
-      if (s === "terminado") return "Terminado";
       if (s === "listo para entregar") return "Listo para Entregar";
       return "Sin Hacer";
     }
@@ -1097,7 +1110,6 @@
     function getEstadoClass(estado) {
       const s = normalizeStr(estado);
       if (s === "en proceso") return "estado-en-proceso";
-      if (s === "terminado") return "estado-terminado";
       if (s === "listo para entregar") return "estado-listo";
       return "estado-sin-hacer";
     }
@@ -1140,6 +1152,8 @@
         const isManual = rawOrderId === "S/N" || !rawOrderId.toUpperCase().startsWith("TB-");
         const isPendiente = estadoNorm === "Sin Hacer" || estadoNorm === "En proceso";
         const categoria = getCategoryForProductId(idProd);
+        const cab = cabeceraByOrderId[rawOrderId] || {};
+        const fechaEntrega = item.fechaEntrega || cab.fechaEntrega || "";
 
         // A. Agrupación por Producto
         const prodKey = normalizeStr(`${idProd}_${nombreProd}`);
@@ -1163,6 +1177,7 @@
         const rowObj = {
           rowIndex: item.rowIndex,
           fecha: item.fecha || "",
+          fechaEntrega,
           orderId: rawOrderId,
           isManual,
           organizacion: item.organizacion || "",
@@ -1178,13 +1193,12 @@
 
         // B. Agrupación por ID_Pedido
         if (!ordersMap[rawOrderId]) {
-          const cab = cabeceraByOrderId[rawOrderId] || {};
           ordersMap[rawOrderId] = {
             orderId: rawOrderId,
             fecha: item.fecha || cab.fecha || "",
             organizacion: item.organizacion || cab.organizacion || "Sin organización",
             nombreApellido: item.nombreApellido || cab.nombreApellido || "Anónimo",
-            fechaEntrega: cab.fechaEntrega || "",
+            fechaEntrega,
             cantBolsas: Number(cab.cantBolsas) || 0,
             observaciones: item.observaciones || cab.observaciones || "",
             totalUnidades: 0,
@@ -1287,7 +1301,7 @@
               </span>
               <div class="buyer-info">
                 <span class="buyer-org">${det.organizacion || det.nombreApellido}</span>
-                <span class="buyer-sub">${det.nombreApellido}${det.fecha ? ' · ' + det.fecha : ''}</span>
+                <span class="buyer-sub">${det.nombreApellido}${det.fecha ? ' · ' + det.fecha : ''}${det.fechaEntrega ? ` · Entrega: <strong>${det.fechaEntrega}</strong>` : ''}</span>
                 ${det.observaciones ? `<span class="buyer-obs">${det.observaciones}</span>` : ''}
               </div>
             </div>
@@ -1542,7 +1556,8 @@
             !q ||
             normalizeStr(order.orderId).includes(q) ||
             normalizeStr(order.organizacion).includes(q) ||
-            normalizeStr(order.nombreApellido).includes(q);
+            normalizeStr(order.nombreApellido).includes(q) ||
+            normalizeStr(order.fechaEntrega).includes(q);
 
           const matchingItems = order.items.filter(det => {
             const matchesSearchItem =
@@ -1606,6 +1621,7 @@
               normalizeStr(d.organizacion).includes(q) ||
               normalizeStr(d.nombreApellido).includes(q) ||
               normalizeStr(d.orderId).includes(q) ||
+              normalizeStr(d.fechaEntrega).includes(q) ||
               normalizeStr(d.observaciones).includes(q);
 
             let matchesStatus = true;
