@@ -1700,7 +1700,8 @@
             <span><strong>Bebida incluida:</strong> ${bebidaTexto}</span>
         </li>
         </ul>
-        ${combo.subtitulo ? `<p style="font-weight: 600; color: var(--color-primary) !important; }; padding: 8px 12px; background:var(--color-primary-light);">${combo.subtitulo}</p>` : ''}
+        ${combo.subtitulo ? `<p style="font-weight: 600; color: var(--color-primary) !important; }; padding: 8px 12px; background:var(--color-primary-light);">
+        ${combo.subtitulo}</p>` : ''}
         <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--color-primary-light);border-radius:var(--radius-sm);">
           <span style="font-size:0.78rem;font-weight:700;color:var(--color-primary);text-transform:uppercase;">Valor por unidad</span>
           <strong style="font-size:1.15rem;color:var(--color-primary);">$ ${unitPrice.toLocaleString('es-AR')}</strong>

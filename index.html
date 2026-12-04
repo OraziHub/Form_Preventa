@@ -12,7 +12,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="icon" type="image/png" href="/favicon.png"/>
 
-  <style>
+ <style>
     :root {
       --color-primary: #1b4332;            /* Verde bosque profundo */
       --color-primary-hover: #122e22;      /* Verde pino oscuro */
@@ -213,6 +213,120 @@
       color: var(--color-text-muted);
     }
 
+    /* SECCIÓN COMBOS / PROMOCIONES */
+    .combos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .combos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .combo-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--color-border);
+      background: var(--color-bg-page);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .combo-card:hover {
+      border-color: var(--color-primary);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .combo-card.active {
+      border-color: var(--color-primary);
+      background: var(--color-primary-light);
+      box-shadow: 0 4px 12px rgba(27, 67, 50, 0.12);
+    }
+
+    .combo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--color-accent);
+    }
+
+    .combo-card.active .combo-badge {
+      color: var(--color-primary);
+    }
+
+    .combo-name {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--color-text-main);
+      line-height: 1.2;
+      margin-top: 2px;
+      letter-spacing: 2.5px;
+    }
+
+    .combo-desc {
+      font-size: 0.74rem;
+      color: var(--color-text-muted);
+      line-height: 1.3;
+      margin-top: 3px;
+    }
+
+    .btn-ver-combo {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      background: transparent;
+      border: 1px solid #c3d9cc;
+      border-radius: 6px;
+      cursor: pointer;
+      width: fit-content;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ver-combo:hover {
+      background: var(--color-primary);
+      color: #ffffff;
+      border-color: var(--color-primary);
+    }
+
+    .combo-price {
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--color-border);
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-direction: column;
+    }
+
+    .combo-price small {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+    }
+
     /* SECCIÓN VITRINA: SOLO TEXTO E IMAGEN */
     .showcase-grid {
       display: grid;
@@ -323,7 +437,7 @@
       border-radius: var(--radius-md);
       padding: 12px;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 6px;
     }
 
@@ -337,7 +451,7 @@
     }
 
     .drink-select {
-      width: 68%;
+      width: 100%;
       padding: 10px 12px;
       font-size: 0.92rem;
       font-weight: 700;
@@ -831,11 +945,12 @@
       color: #fff;
     }
 
-    /* Modal */
+    /* Modales */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -851,13 +966,26 @@
       background: var(--color-card-bg);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
       max-height: 90vh;
       overflow-y: auto;
+      animation: modalFadeIn 0.2s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .modal-title {
@@ -869,6 +997,70 @@
       gap: 8px;
     }
 
+    .btn-icon-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-page);
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-icon-close:hover {
+      background: #e2e8f0;
+      color: var(--color-text-main);
+    }
+
+    .combo-modal-photo {
+      width: 100%;
+      height: 190px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      background: var(--color-primary-light);
+      border: 1px solid var(--color-border);
+    }
+
+    .combo-modal-text {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--color-text-main);
+    }
+
+    .combo-modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: var(--color-bg-page);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 0.84rem;
+    }
+
+    .combo-modal-list li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .modal-actions-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-actions-row > button {
+      flex: 1;
+    }
+
     .modal-detail-box {
       font-size: 0.88rem;
       line-height: 1.5;
@@ -878,7 +1070,7 @@
       padding: 12px;
     }
 
-    .btn-wa-action, .btn-close-modal {
+    .btn-wa-action, .btn-close-modal, .btn-primary-modal {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -893,6 +1085,8 @@
     }
 
     .btn-wa-action { background: #25d366; color: #fff; }
+    .btn-primary-modal { background: var(--color-primary); color: #fff; }
+    .btn-primary-modal:hover { background: var(--color-primary-hover); }
     .btn-close-modal { background: #e2e8f0; color: var(--color-text-main); }
 
     .card-footer {
@@ -908,6 +1102,9 @@
     .sep {
       border-top: 1px dashed lightgray;
       margin: 10px 6px;
+    }
+    #comboModalImg, .btn-close-modal {
+      display: none;
     }
   </style>
 </head>
@@ -928,7 +1125,16 @@
     <!-- PESTAÑA FORMULARIO -->
     <div class="tab-pane active" id="paneCatalog">
 
-      <!-- 0. SECCIÓN INFORMATIVA (COLAPSADA POR DEFECTO) -->
+      <!-- 0. SECCIÓN COMBOS SUGERIDOS (ATAJOS DE SELECCIÓN) -->
+      <section class="card" id="combosSectionCard">
+        <div class="section-header">
+          <h2 class="section-title"><i data-lucide="zap" style="width:18px;height:18px;"></i> Elegí un Combo Rápido</h2>
+          <p class="section-subtitle">Seleccioná una propuesta armada para preconfigurar productos y extras automáticamente.</p>
+        </div>
+        <div class="combos-grid" id="combosGrid"></div>
+      </section>
+
+      <!-- 1. SECCIÓN INFORMATIVA (COLAPSADA POR DEFECTO) -->
       <section class="card accordion-card" id="accordionInfoCard">
         <div class="accordion-header" data-target="accordionInfoCard">
           <div class="section-header">
@@ -942,12 +1148,12 @@
         </div>
 
         <div class="accordion-body">
-          <p class="section-subtitle">Una <strong>Turma Bag</strong> es un bolso multiuso estilo matero con lienzo interior, resistente y reforzado qué podés usar durante todo el año . ¿Qué incluye cada Turma Bag? Cada <strong>Turma Bag</strong> incluye estos productos elaborados para compartir en estas fiestas.</p>
+          <p class="section-subtitle">Una <strong>Turma Bag</strong> es un bolso multiuso estilo matero con lienzo interior, resistente y reforzado qué podés usar durante todo el año. ¿Qué incluye cada Turma Bag? Cada <strong>Turma Bag</strong> incluye estos productos elaborados para compartir en estas fiestas.</p>
           <div class="showcase-grid" id="showcaseContenidoBolsa"></div>
         </div>
       </section>
 
-      <!-- 1. SECCIÓN BEBIDAS (COLAPSADA POR DEFECTO) -->
+      <!-- 2. SECCIÓN BEBIDAS (COLAPSADA POR DEFECTO) -->
       <section class="card accordion-card" id="accordionBebidasCard">
         <div class="accordion-header" data-target="accordionBebidasCard">
           <div class="section-header">
@@ -976,11 +1182,11 @@
         </div>
       </section>
 
-      <!-- 2. PRODUCTOS - OPCIONALES (SOLO PREFIJO OPT) -->
+      <!-- 3. PRODUCTOS - OPCIONALES (SOLO PREFIJO OPT) -->
       <section class="card accordion-card" id="accordionOpcionalesCard">
         <div class="accordion-header" data-target="accordionOpcionalesCard">
           <div class="section-header">
-            <h2 class="section-title"><i data-lucide="plus-circle" style="width:18px;height:18px;"></i>Opcionales</h2>
+            <h2 class="section-title"><i data-lucide="plus-circle" style="width:18px;height:18px;"></i> Sumar Opcionales</h2>
             <p class="section-subtitle">Podés sumar extras opcionales a cada bolsa.</p>
           </div>
           <span class="accordion-toggle-btn">
@@ -995,7 +1201,7 @@
         </div>
       </section>
 
-      <!-- 3. TURMA BAG - BOLSA MULTIUSO (COLAPSADA POR DEFECTO) -->
+      <!-- 4. TURMA BAG - BOLSA MULTIUSO (COLAPSADA POR DEFECTO) -->
       <section class="card accordion-card" id="accordionBolsaCard">
         <div class="accordion-header" data-target="accordionBolsaCard">
           <div class="section-header">
@@ -1009,12 +1215,12 @@
         </div>
 
         <div class="accordion-body">
-          <div><img id="Turmabag_img" src="/estampado_girasol.png " alt="Banner Turma Bag"></div>
+          <div><img id="Turmabag_img" src="/turmabags_apliques.png" alt="Banner Turma Bag"></div>
           <div class="product-list" id="listBolsaMultiuso"></div>
         </div>
       </section>
 
-      <!-- 4. PRODUCTOS - CONTENIDO BOLSA (COLAPSADA POR DEFECTO) -->
+      <!-- 5. PRODUCTOS - CONTENIDO BOLSA (COLAPSADA POR DEFECTO) -->
       <section class="card accordion-card" id="accordionContenidoCard">
         <div class="accordion-header" data-target="accordionContenidoCard">
           <div class="section-header">
@@ -1032,7 +1238,7 @@
         </div>
       </section>
 
-      <!-- 5. CÁLCULO DE PRECIOS Y CANTIDAD DE UNIDADES PEDIDAS -->
+      <!-- 6. CÁLCULO DE PRECIOS Y CANTIDAD DE UNIDADES PEDIDAS -->
       <section class="pricing-box">
         <div class="price-line">
           <span class="price-line-label">Precio por Turma Bag</span>
@@ -1045,12 +1251,11 @@
         </div>
 
         <div class="price-line">
-          <label for="selectDescuento" class="price-line-label">Descuento 0 (%)</label>
+          <label for="selectDescuento" class="price-line-label">Descuento (%)</label>
           <select id="selectDescuento" class="discount-select">
             <option value="0">Sin descuento (0%)</option>
             <option value="5">5% OFF</option>
             <option value="10">10% OFF</option>
-            <option id="nova" value="15">OFF</option>
           </select>
         </div>
 
@@ -1065,7 +1270,7 @@
         </div>
       </section>
 
-      <!-- 6. CONTACTO (ABIERTA POR DEFECTO) -->
+      <!-- 7. CONTACTO (ABIERTA POR DEFECTO) -->
       <section class="card">
         <div class="section-header">
           <h2 class="section-title"><i data-lucide="building-2" style="width:18px;height:18px;"></i> Contacto</h2>
@@ -1200,6 +1405,26 @@
     <span id="statusLabel">Conectando...</span>
   </div>
 
+  <!-- Modal Detalle del Combo -->
+  <div class="modal-overlay" id="comboModal">
+    <div class="modal">
+      <div class="modal-header-row">
+        <h3 class="modal-title" id="comboModalTitle">Detalle del Combo</h3>
+        <button type="button" class="btn-icon-close" id="btnCloseComboModalX" aria-label="Cerrar">
+          <i data-lucide="x" style="width:16px;height:16px;"></i>
+        </button>
+      </div>
+      <img id="comboModalImg" class="combo-modal-photo" src="" alt="Foto del combo" onerror="this.onerror=null; this.src='https://placehold.co/600x360/e8f3ee/1b4332?text=Turma+Bag';">
+      <div class="combo-modal-text" id="comboModalBody"></div>
+      <div class="modal-actions-row">
+        <button type="button" class="btn-close-modal" id="btnCloseComboModal">Cerrar</button>
+        <button type="button" class="btn-primary-modal" id="btnSelectComboFromModal">
+          <i data-lucide="check" style="width:17px;height:17px;"></i> Elegir este combo
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal de Pedido Registrado -->
   <div class="modal-overlay" id="orderModal">
     <div class="modal">
@@ -1226,10 +1451,13 @@
       titularCuenta: "Marianela Leiva",
       cuitDni: "27-30243851-5",
       productos: [],
+      combos: [],
+      activeComboId: null,
       pedidos: []
     };
 
     let pendingUploadOrderId = null;
+    let previewingComboId = null;
 
     const statusDot = document.getElementById('statusDot');
     const statusLabel = document.getElementById('statusLabel');
@@ -1244,6 +1472,7 @@
     const inputSolicitadoA = document.getElementById('inputSolicitadoA');
     const inputFormaPago = document.getElementById('inputFormaPago');
     const inputObservaciones = document.getElementById('inputObservaciones');
+    const comboModal = document.getElementById('comboModal');
     const orderModal = document.getElementById('orderModal');
     const receiptFileInput = document.getElementById('receiptFileInput');
 
@@ -1266,25 +1495,26 @@
     });
 
     function renderDiscountOptions(descuentosArr) {
-  const prevVal = selectDescuento.value;
-  const opciones = (Array.isArray(descuentosArr) && descuentosArr.length === 3)
-    ? descuentosArr
-    : [5, 10, 15];
+      const prevVal = selectDescuento.value;
+      const opciones = (Array.isArray(descuentosArr) && descuentosArr.length === 3)
+        ? descuentosArr
+        : [5, 10, 15];
 
-  selectDescuento.innerHTML = `
-    <option value="0">Sin descuento (0%)</option>
-    ${opciones
-      //.filter(d => Number(d) !== 15)
-      .map(d => `<option value="${Number(d)}">${Number(d)}% OFF</option>`)
-      .join('')}
-  `;
+      selectDescuento.innerHTML = `
+        <option value="0">Sin descuento (0%)</option>
+        ${opciones
+          .filter(d => Number(d) !== 15)
+          .map(d => `<option value="${Number(d)}">${Number(d)}% OFF</option>`)
+          .join('')}
+      `;
 
-  if ([0, ...opciones.map(Number).filter(d => d !== 15)].includes(Number(prevVal))) {
-    selectDescuento.value = prevVal;
-  } else {
-    selectDescuento.value = "0";
-  }
-}
+      if ([0, ...opciones.map(Number).filter(d => d !== 15)].includes(Number(prevVal))) {
+        selectDescuento.value = prevVal;
+      } else {
+        selectDescuento.value = "0";
+      }
+    }
+
     function renderBebidaIncluidaOptions(bebidasBot) {
       const prevVal = selectBebidaIncluida.value;
       if (!bebidasBot || bebidasBot.length === 0) {
@@ -1294,12 +1524,240 @@
 
       selectBebidaIncluida.innerHTML = bebidasBot
         .map(b => `<option value="${b.id} - ${b.nombre}">${b.nombre}</option>`)
-        .join('') + `<option value="Sin bebida incluida"> A definir más adelante </option>`;
+        .join('') + `<option value="Sin bebida incluida">Sin bebida incluida (Descontar botella desde Editar)</option>`;
 
       if (prevVal && Array.from(selectBebidaIncluida.options).some(o => o.value === prevVal)) {
         selectBebidaIncluida.value = prevVal;
       }
     }
+
+    function parseRecipeMap(str) {
+      const map = {};
+      if (!str) return map;
+      String(str).split(',').forEach(part => {
+        const [rawId, rawQty] = part.split(':').map(s => s.trim());
+        if (rawId) {
+          map[rawId.toUpperCase()] = Math.max(0, parseInt(rawQty, 10) || 1);
+        }
+      });
+      return map;
+    }
+
+    function buildDefaultCombos(productos) {
+      const contenido = productos.filter(p => p.seccion === 'CONTENIDO_BOLSA');
+      const extras = productos.filter(p => p.seccion !== 'CONTENIDO_BOLSA');
+      const bebidas = productos.filter(p => String(p.id).toUpperCase().startsWith('BOT'));
+
+      const liteItems = contenido.slice(0, Math.max(1, Math.ceil(contenido.length / 2)))
+        .map(p => `${p.id}:1`).join(', ');
+      const clasicaItems = contenido.map(p => `${p.id}:1`).join(', ');
+      const fullItems = contenido.map(p => `${p.id}:2`).join(', ');
+      const fullExtras = extras.slice(0, 2).map(p => `${p.id}:1`).join(', ');
+
+      return [
+        {
+          id: 'CMB-LITE',
+          nombre: 'TurmaBag Lite',
+          subtitulo: 'Selección esencial y liviana para regalar',
+          bebidaId: bebidas[0] ? bebidas[0].id : '',
+          contenidoStr: liteItems,
+          opcionalesStr: '',
+          descuento: 0,
+          imagen: contenido[0] ? contenido[0].imagen : ''
+        },
+        {
+          id: 'CMB-CLASICA',
+          nombre: 'TurmaBag Clásica',
+          subtitulo: 'La configuración tradicional completa de la bolsa',
+          bebidaId: bebidas[1] ? bebidas[1].id : (bebidas[0] ? bebidas[0].id : ''),
+          contenidoStr: clasicaItems,
+          opcionalesStr: '',
+          descuento: 0,
+          imagen: contenido[1] ? contenido[1].imagen : (contenido[0] ? contenido[0].imagen : '')
+        },
+        {
+          id: 'CMB-FULL',
+          nombre: 'Premium Full',
+          subtitulo: 'Doble contenido artesanal + extras seleccionados',
+          bebidaId: bebidas[bebidas.length - 1] ? bebidas[bebidas.length - 1].id : '',
+          contenidoStr: fullItems,
+          opcionalesStr: fullExtras,
+          descuento: 5,
+          imagen: extras[0] ? extras[0].imagen : (contenido[0] ? contenido[0].imagen : '')
+        }
+      ];
+    }
+
+    function calculateComboUnitPrice(combo) {
+      const contentMap = parseRecipeMap(combo.contenidoStr);
+      const extrasMap = parseRecipeMap(combo.opcionalesStr);
+
+      const costoProductos = state.productos
+        .filter(p => p.seccion === 'CONTENIDO_BOLSA')
+        .reduce((acc, p) => {
+          const qty = contentMap[String(p.id).toUpperCase()] || 0;
+          return acc + (p.costo * qty);
+        }, 0);
+
+      const costoBaseBolsa = costoProductos + state.costoBolsa;
+      const subtotalConImprevistos = costoBaseBolsa * (1 + (state.porcentajeImprevistos / 100));
+      const precioBagBase = Math.round(subtotalConImprevistos * (1 + (state.porcentajeGanancia / 100)));
+
+      const sumaOpcionales = state.productos
+        .filter(p => p.seccion !== 'CONTENIDO_BOLSA')
+        .reduce((acc, p) => {
+          const qty = extrasMap[String(p.id).toUpperCase()] || 0;
+          return acc + (p.precio * qty);
+        }, 0);
+
+      const precioConOpc = precioBagBase + sumaOpcionales;
+      const desc = Number(combo.descuento) || 0;
+      return Math.round(precioConOpc * (1 - (desc / 100)));
+    }
+
+    function renderCombos() {
+      const grid = document.getElementById('combosGrid');
+      const card = document.getElementById('combosSectionCard');
+      if (!grid || !card) return;
+
+      if (!state.combos || state.combos.length === 0) {
+        card.style.display = 'none';
+        return;
+      }
+
+      card.style.display = 'flex';
+      grid.innerHTML = state.combos.map(c => {
+        const isActive = state.activeComboId === c.id;
+        const unitPrice = calculateComboUnitPrice(c);
+        return `
+          <div role="button" tabindex="0" class="combo-card ${isActive ? 'active' : ''}" onclick="aplicarCombo('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();aplicarCombo('${c.id}');}">
+            <div>
+              <div class="combo-badge">
+                <span>${c.descuento > 0 ? `${c.descuento}% OFF` : 'TURMABAG'}</span>
+                ${isActive ? '<i data-lucide="check-circle-2" style="width:15px;height:15px;"></i>' : ''}
+              </div>
+              <div class="combo-name">${c.nombre}</div>
+              ${c.subtitulo ? `<div class="combo-desc">${c.subtitulo}</div>` : ''}
+              <button type="button" class="btn-ver-combo" onclick="event.stopPropagation(); openComboModalById('${c.id}')">
+                <i data-lucide="eye" style="width:12px;height:12px;"></i> Ver qué contiene
+              </button>
+            </div>
+            <div class="combo-price">
+              <span>$ ${unitPrice.toLocaleString('es-AR')}</span>
+              <small>c/u</small>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.openComboModalById = function(comboId) {
+      const combo = state.combos.find(c => String(c.id) === String(comboId));
+      if (!combo) return;
+
+      previewingComboId = combo.id;
+      const unitPrice = calculateComboUnitPrice(combo);
+      const contentMap = parseRecipeMap(combo.contenidoStr);
+      const extrasMap = parseRecipeMap(combo.opcionalesStr);
+
+      const itemsIncluidos = [];
+      state.productos.forEach(p => {
+        const key = String(p.id).toUpperCase();
+        const qty = p.seccion === 'CONTENIDO_BOLSA' ? (contentMap[key] || 0) : (extrasMap[key] || 0);
+        if (qty > 0) {
+          itemsIncluidos.push({ ...p, cantCombo: qty });
+        }
+      });
+
+      let bebidaTexto = 'A elección';
+      if (combo.bebidaId) {
+        const bebidaProd = state.productos.find(p => String(p.id).toUpperCase() === String(combo.bebidaId).toUpperCase());
+        bebidaTexto = bebidaProd ? bebidaProd.nombre : combo.bebidaId;
+      }
+
+      const fallbackProdImg = itemsIncluidos.find(p => p.imagen)?.imagen || document.getElementById('heroCoverImg').src;
+      const fotoUrl = combo.imagen ? formatImageUrl(combo.imagen) : formatImageUrl(fallbackProdImg);
+
+      document.getElementById('comboModalTitle').innerHTML = `
+        <i data-lucide="sparkles" style="width:20px;height:20px;"></i> ${combo.nombre}
+      `;
+      document.getElementById('comboModalImg').src = fotoUrl;
+
+      const listaHtml = itemsIncluidos.map(p => `
+        <li>
+          <i data-lucide="circle-check" style="width:14px;height:14px;color:var(--color-primary);flex-shrink:0;"></i>
+          <span><strong>${p.cantCombo}x</strong> ${p.nombre}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('comboModalBody').innerHTML = `
+        <div style="font-size:0.82rem;font-weight:700;color:var(--color-text-main);margin-top:2px;">¿Qué incluye esta propuesta?</div>
+        <ul class="combo-modal-list">
+          ${listaHtml}
+          <li style="display:none;">
+            <i data-lucide="wine" style="width:14px;height:14px;color:var(--color-accent);flex-shrink:0;"></i>
+            <span><strong>Bebida incluida:</strong> ${bebidaTexto}</span>
+          </li>
+        </ul>
+        ${combo.subtitulo ? `<p style="font-weight: 600; color: var(--color-primary) !important; padding: 8px 12px; background:var(--color-primary-light);">
+         ${combo.subtitulo}</p>` : ''}
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--color-primary-light);border-radius:var(--radius-sm);">
+          <span style="font-size:0.78rem;font-weight:700;color:var(--color-primary);text-transform:uppercase;">Valor por unidad</span>
+          <strong style="font-size:1.15rem;color:var(--color-primary);">$ ${unitPrice.toLocaleString('es-AR')}</strong>
+        </div>
+      `;
+
+      comboModal.classList.add('active');
+      if (window.lucide) lucide.createIcons();
+    };
+
+    document.getElementById('btnCloseComboModal').onclick = () => comboModal.classList.remove('active');
+    document.getElementById('btnCloseComboModalX').onclick = () => comboModal.classList.remove('active');
+    document.getElementById('btnSelectComboFromModal').onclick = () => {
+      if (previewingComboId) {
+        aplicarCombo(previewingComboId);
+      }
+      comboModal.classList.remove('active');
+    };
+    comboModal.addEventListener('click', (e) => {
+      if (e.target === comboModal) comboModal.classList.remove('active');
+    });
+
+    window.aplicarCombo = function(comboId) {
+      const combo = state.combos.find(c => String(c.id) === String(comboId));
+      if (!combo) return;
+
+      const contentMap = parseRecipeMap(combo.contenidoStr);
+      const extrasMap = parseRecipeMap(combo.opcionalesStr);
+
+      state.productos.forEach(p => {
+        const key = String(p.id).toUpperCase();
+        if (p.seccion === 'CONTENIDO_BOLSA') {
+          p.cant = contentMap[key] !== undefined ? contentMap[key] : 0;
+        } else {
+          p.cant = extrasMap[key] !== undefined ? extrasMap[key] : 0;
+        }
+      });
+
+      if (combo.bebidaId) {
+        const targetId = String(combo.bebidaId).toUpperCase();
+        const optMatch = Array.from(selectBebidaIncluida.options)
+          .find(opt => opt.value.toUpperCase().startsWith(targetId + ' '));
+        if (optMatch) {
+          selectBebidaIncluida.value = optMatch.value;
+        }
+      }
+
+      const descVal = String(Number(combo.descuento) || 0);
+      if (Array.from(selectDescuento.options).some(o => o.value === descVal)) {
+        selectDescuento.value = descVal;
+      } else {
+        selectDescuento.value = "0";
+      }
+
+      state.activeComboId = combo.id;
+      renderAllSections();
+    };
 
     async function fetchSheetData() {
       statusDot.className = 'status-dot syncing';
@@ -1346,6 +1804,10 @@
             cant: p.seccion === 'CONTENIDO_BOLSA' ? 1 : 0
           }));
 
+          state.combos = (Array.isArray(json.combos) && json.combos.length > 0)
+            ? json.combos
+            : buildDefaultCombos(state.productos);
+
           const bebidasBot = state.productos.filter(p => String(p.id).toUpperCase().startsWith('BOT'));
           renderBebidaIncluidaOptions(bebidasBot);
 
@@ -1363,13 +1825,12 @@
       renderOrders();
     }
 
-function formatImageUrl(url) {
+    function formatImageUrl(url) {
       const placeholder = 'https://placehold.co/120x120/e8f3ee/1b4332?text=Turma';
       if (!url) return placeholder;
       const cleanUrl = String(url).trim();
       if (!cleanUrl) return placeholder;
 
-      // Extraer ID si es un enlace de Google Drive / Google User Content
       if (cleanUrl.includes('drive.google.com') || cleanUrl.includes('googleusercontent.com')) {
         const idMatch =
           cleanUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) ||
@@ -1379,7 +1840,6 @@ function formatImageUrl(url) {
         }
       }
 
-      // Si en la celda pegaste solo el ID de Drive (sin http)
       if (!cleanUrl.startsWith('http') && !cleanUrl.startsWith('/') && /^[a-zA-Z0-9_-]{20,}$/.test(cleanUrl)) {
         return `https://lh3.googleusercontent.com/d/${cleanUrl}=w800`;
       }
@@ -1388,6 +1848,8 @@ function formatImageUrl(url) {
     }
 
     function renderAllSections() {
+      renderCombos();
+
       const contenido = state.productos.filter(p => p.seccion === 'CONTENIDO_BOLSA');
       const bebidasBot = state.productos.filter(p => String(p.id).toUpperCase().startsWith('BOT'));
       const opcionalesOpt = state.productos.filter(p => String(p.id).toUpperCase().startsWith('OPT'));
@@ -1469,6 +1931,7 @@ function formatImageUrl(url) {
       const next = prod.cant + delta;
       if (next >= 0) {
         prod.cant = next;
+        state.activeComboId = null;
         renderAllSections();
       }
     };
@@ -1480,30 +1943,25 @@ function formatImageUrl(url) {
     }
 
     function recalculateTotals() {
-      // 1. Suma de costos de CONTENIDO_BOLSA + Costo Bolsa desde Configuración
       const costoProductos = state.productos
         .filter(p => p.seccion === 'CONTENIDO_BOLSA')
         .reduce((acc, p) => acc + (p.costo * p.cant), 0);
 
       const costoBaseBolsa = costoProductos + state.costoBolsa;
 
-      // 2. Precio Venta Turma Bag Base = Costo Base Bolsa + Imprevistos + Ganancia
       const montoImprevistos = costoBaseBolsa * (state.porcentajeImprevistos / 100);
       const subtotalConImprevistos = costoBaseBolsa + montoImprevistos;
       const precioBagBase = Math.round(subtotalConImprevistos * (1 + (state.porcentajeGanancia / 100)));
 
-      // 3. Suma de Precios de Opcionales (OPT-*), Bebidas Extras (BOT-*) y Bolsa Multiuso seleccionados
       const sumaOpcionales = state.productos
         .filter(p => p.seccion !== 'CONTENIDO_BOLSA')
         .reduce((acc, p) => acc + (p.precio * p.cant), 0);
 
       const precioBagConOpcionales = precioBagBase + sumaOpcionales;
 
-      // 4. Aplicar Descuento (%) seleccionado sobre el precio de venta
       const descuentoPorcentaje = Number(selectDescuento.value) || 0;
       const precioUnitarioFinal = Math.round(precioBagConOpcionales * (1 - (descuentoPorcentaje / 100)));
 
-      // 5. Total a abonar
       const cantUnidades = getCantidadUnidades();
       const totalAbonar = precioUnitarioFinal * cantUnidades;
 
@@ -1577,6 +2035,67 @@ function formatImageUrl(url) {
       return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : isoDate;
     }
 
+    // Construye el array desglosado de cada ítem que compone el pedido para la hoja "Detalle Pedidos"
+    function buildItemsDesglosados(cantBolsas, descuentoPorcentaje) {
+      const factorMargen = (1 + (state.porcentajeImprevistos / 100)) * (1 + (state.porcentajeGanancia / 100));
+      const factorDescuento = 1 - (descuentoPorcentaje / 100);
+      const items = [];
+
+      // 1. Bolsa física base (Costo Bolsa de Configuración)
+      const precioBolsaUnit = Math.round(state.costoBolsa * factorMargen * factorDescuento);
+      items.push({
+        idProducto: 'BOLSA-BASE',
+        producto: 'Bolsa Turma Bag (Base)',
+        cantidad: cantBolsas,
+        costoUnitario: state.costoBolsa,
+        precioUnitario: precioBolsaUnit
+      });
+
+      // 2. Bebida incluida seleccionada (costo incluido en estructura base, precio adicional $0)
+      const bebidaVal = selectBebidaIncluida.value || '';
+      if (bebidaVal && !bebidaVal.toLowerCase().includes('sin bebida')) {
+        const [bId, ...bNameParts] = bebidaVal.split(' - ');
+        const bebidaProd = state.productos.find(p => String(p.id).toUpperCase() === String(bId).trim().toUpperCase());
+        items.push({
+          idProducto: bebidaProd ? bebidaProd.id : bId.trim(),
+          producto: `${bebidaProd ? bebidaProd.nombre : bNameParts.join(' - ')} [Bebida Incluida]`,
+          cantidad: cantBolsas,
+          costoUnitario: bebidaProd ? bebidaProd.costo : 0,
+          precioUnitario: 0
+        });
+      }
+
+      // 3. Productos del Contenido de la Bolsa (con cantidad > 0)
+      state.productos
+        .filter(p => p.seccion === 'CONTENIDO_BOLSA' && p.cant > 0)
+        .forEach(p => {
+          const precioUnitVenta = Math.round(p.costo * factorMargen * factorDescuento);
+          items.push({
+            idProducto: p.id,
+            producto: p.nombre,
+            cantidad: p.cant * cantBolsas,
+            costoUnitario: p.costo,
+            precioUnitario: precioUnitVenta
+          });
+        });
+
+      // 4. Opcionales, Bebidas Extras y Apliques de Bolsa (con cantidad > 0)
+      state.productos
+        .filter(p => p.seccion !== 'CONTENIDO_BOLSA' && p.cant > 0)
+        .forEach(p => {
+          const precioUnitVenta = Math.round(p.precio * factorDescuento);
+          items.push({
+            idProducto: p.id,
+            producto: `${p.nombre} [Extra]`,
+            cantidad: p.cant * cantBolsas,
+            costoUnitario: p.costo,
+            precioUnitario: precioUnitVenta
+          });
+        });
+
+      return items;
+    }
+
     document.getElementById('btnSubmit').addEventListener('click', async () => {
       const {
         precioBagBase,
@@ -1594,7 +2113,11 @@ function formatImageUrl(url) {
       const fechaEntrega = formatFechaArg(inputFechaEntrega.value.trim());
       const solicitadoA = inputSolicitadoA.value.trim();
       const formaPago = inputFormaPago.value.trim();
-      const observaciones = inputObservaciones.value.trim();
+      const comboSeleccionado = state.combos.find(c => c.id === state.activeComboId);
+      const obsRaw = inputObservaciones.value.trim();
+      const observaciones = comboSeleccionado
+        ? `[Combo: ${comboSeleccionado.nombre}]${obsRaw ? ' ' + obsRaw : ''}`
+        : obsRaw;
       const bebidaIncluida = selectBebidaIncluida.value || 'Sin bebida incluida';
 
       const contenidoItems = state.productos
@@ -1611,6 +2134,7 @@ function formatImageUrl(url) {
         .map(p => `${p.cant}x ${p.nombre} ($${(p.cant * p.precio).toLocaleString('es-AR')})`);
 
       const detalleOpcionales = opcionalesList.length > 0 ? opcionalesList.join(', ') : 'Sin opcionales';
+      const itemsDesglosados = buildItemsDesglosados(cantUnidades, descuentoPorcentaje);
 
       const orderId = 'TB-' + Math.floor(1000 + Math.random() * 9000);
       const now = new Date();
@@ -1633,7 +2157,8 @@ function formatImageUrl(url) {
         detalleOpcionales,
         fechaEntrega,
         solicitadoA,
-        observaciones
+        observaciones,
+        itemsDesglosados
       };
 
       document.getElementById('btnSubmitText').textContent = 'Enviando pedido...';
@@ -1697,6 +2222,7 @@ function formatImageUrl(url) {
       state.productos.forEach(p => {
         p.cant = p.seccion === 'CONTENIDO_BOLSA' ? 1 : 0;
       });
+      state.activeComboId = null;
       if (selectBebidaIncluida.options.length > 0) {
         selectBebidaIncluida.selectedIndex = 0;
       }
