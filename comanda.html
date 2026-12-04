@@ -721,7 +721,6 @@
       </div>
       
       <button class="btn-refresh" id="btnRefresh" onclick="fetchData()">
-        <i data-lucide="rotate-cw" style="width:14px;height:14px;" id="refreshIcon"></i>
         Actualizar
       </button>
     </header>
@@ -930,6 +929,7 @@
           <select id="sort-detallePedido" onchange="onTabFilterChange('detallePedido')">
             <option value="id-desc">ID Pedido (Más reciente)</option>
             <option value="id-asc">ID Pedido (Más antiguo)</option>
+            <option value="entrega-asc">Fecha de Entrega (Más cercana)</option>
             <option value="pending-desc">Más pendientes</option>
             <option value="org-asc">Organización (A - Z)</option>
           </select>
@@ -991,6 +991,20 @@
 
     function escapeAttr(str) {
       return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function parseFechaEntregaTimestamp(str) {
+      const clean = String(str || "").trim();
+      if (!clean) return Number.MAX_SAFE_INTEGER;
+      const parts = clean.split(/[\/\-]/);
+      if (parts.length === 3) {
+        if (parts[0].length === 4) {
+          return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).getTime() || Number.MAX_SAFE_INTEGER;
+        }
+        return new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0])).getTime() || Number.MAX_SAFE_INTEGER;
+      }
+      const parsed = Date.parse(clean);
+      return isNaN(parsed) ? Number.MAX_SAFE_INTEGER : parsed;
     }
 
     function showToast(text, isError = false) {
@@ -1564,6 +1578,8 @@
           switch (sortType) {
             case 'id-asc':
               return a.orderId.localeCompare(b.orderId, 'es', { numeric: true });
+            case 'entrega-asc':
+              return parseFechaEntregaTimestamp(a.fechaEntrega) - parseFechaEntregaTimestamp(b.fechaEntrega) || b.orderId.localeCompare(a.orderId, 'es', { numeric: true });
             case 'pending-desc':
               return b.pendientesUnidades - a.pendientesUnidades || b.totalUnidades - a.totalUnidades;
             case 'org-asc':
