@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comanda de Producción — Turma Bag</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="icon" type="image/png" href="/favicon.png"/>
+
+  <style>
+    :root {
+      --color-primary: #1b4332;            /* Verde bosque profundo */
+      --color-primary-hover: #122e22;      /* Verde pino oscuro */
+      --color-primary-light: #e8f3ee;      /* Verde salvia muy claro */
+      --color-accent: #c58b43;             /* Dorado / Kraft tostado */
+      --color-accent-light: #fbf5ec;       /* Crema dorado suave */
+      --color-bg-page: #f4f6f4;            /* Fondo piedra / lino claro */
+      --color-card-bg: #ffffff;
+      --color-text-main: #1c2420;          /* Carbón verdoso oscuro */
+      --color-text-muted: #5c6b63;         /* Gris musgo suave */
+      --color-border: #dce4df;             /* Borde lienzo natural */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+    }
+
+    body {
+      background-color: var(--color-bg-page);
+      color: var(--color-text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 80px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--color-primary), #2d6a4f);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(27, 67, 50, 0.22);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--color-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      font-weight: 600;
+    }
+
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      color: var(--color-text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-refresh:hover {
+      background: var(--color-primary-light);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    /* Métricas */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.03);
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .metric-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--color-primary);
+    }
+
+    /* Pestañas de Navegación */
+    .tabs-nav {
+      display: flex;
+      gap: 6px;
+      background: #e4ebe6;
+      padding: 5px;
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 125px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--color-text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--color-card-bg);
+      color: var(--color-primary);
+      box-shadow: 0 2px 6px rgba(27, 67, 50, 0.08);
+    }
+
+    .tab-count-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(27, 67, 50, 0.1);
+      color: var(--color-primary);
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    /* Barra de filtros y orden independiente por pestaña */
+    .controls-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.02);
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-card input {
+      border: none;
+      outline: none;
+      width: 100%;
+      background: transparent;
+      font-size: 0.9rem;
+      color: var(--color-text-main);
+    }
+
+    .sort-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.02);
+      flex-shrink: 0;
+    }
+
+    .sort-card label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sort-card select {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-text-main);
+      cursor: pointer;
+    }
+
+    .products-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-item-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(27, 67, 50, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .summary-item-card:hover {
+      border-color: #b7cec1;
+    }
+
+    .summary-item-header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .item-main-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .item-id-pill {
+      font-family: monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--color-primary-light);
+    }
+
+    .item-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--color-text-main);
+    }
+
+    .item-sub-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      font-weight: 600;
+    }
+
+    .pending-mini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #fef3c7;
+    }
+
+    .done-mini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .item-stats-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .badge-qty {
+      background: var(--color-accent-light);
+      border: 1px solid #ead3b3;
+      color: #8c5819;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-bags {
+      background: var(--color-primary-light);
+      border: 1px solid #c3d9cc;
+      color: var(--color-primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chevron-icon {
+      transition: transform 0.2s ease;
+      color: var(--color-text-muted);
+    }
+
+    .summary-item-card.open .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .breakdown-table-wrap {
+      display: none;
+      padding: 0 16px 14px 16px;
+      border-top: 1px dashed var(--color-border);
+      background: #f9fbf9;
+    }
+
+    .summary-item-card.open .breakdown-table-wrap {
+      display: block;
+    }
+
+    .breakdown-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--color-text-muted);
+      padding: 10px 0 8px 0;
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .breakdown-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 200px;
+      flex: 1;
+    }
+
+    .order-tag {
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 0.8rem;
+      background: var(--color-primary-light);
+      color: var(--color-primary);
+      padding: 3px 7px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .buyer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .buyer-org {
+      font-weight: 700;
+      color: var(--color-text-main);
+      line-height: 1.25;
+    }
+
+    .buyer-sub {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+    }
+
+    .buyer-obs {
+      font-size: 0.74rem;
+      color: #8c5819;
+      background: var(--color-accent-light);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 2px;
+      width: fit-content;
+    }
+
+    .breakdown-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .order-qty-pill {
+      font-weight: 800;
+      color: var(--color-primary-hover);
+      background: var(--color-primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    /* Botón / Selector de Estado de Producción */
+    .estado-control-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+    }
+
+    .estado-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 6px 26px 6px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      outline: none;
+      border: 1.5px solid transparent;
+      transition: all 0.2s ease;
+      background-repeat: no-repeat;
+      background-position: right 8px center;
+      background-size: 12px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    .estado-select:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .estado-sin-hacer {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border-color: #fecaca;
+    }
+
+    .estado-en-proceso {
+      background-color: #fef3c7;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .estado-terminado {
+      background-color: #e0f2fe;
+      color: #075985;
+      border-color: #bae6fd;
+    }
+
+    .estado-listo {
+      background-color: #dcfce7;
+      color: #166534;
+      border-color: #bbf7d0;
+    }
+
+    .btn-next-estado {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--color-border);
+      background: var(--color-bg-page);
+      color: var(--color-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-next-estado:hover:not(:disabled) {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+    }
+
+    .btn-next-estado:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* SECCIÓN DE PEDIDOS MANUALES / S/N */
+    .manual-orders-section {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .manual-orders-card {
+      background: #fffbf5;
+      border: 1px solid #fbd38d;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(196, 130, 52, 0.08);
+    }
+
+    .manual-header {
+      padding: 14px 16px;
+      background: #fef3c7;
+      border-bottom: 1px solid #fde68a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .manual-header-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .manual-badge {
+      background: #b45309;
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .manual-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .manual-item-row {
+      background: #ffffff;
+      border: 1px solid #fed7aa;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .manual-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .manual-sn-tag {
+      background: #fef3c7;
+      color: #92400e;
+      font-family: monospace;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #fde68a;
+      font-size: 0.78rem;
+    }
+
+    .manual-resumen {
+      font-size: 0.84rem;
+      color: var(--color-text-muted);
+      background: #faf6f0;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Toast de notificación */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--color-primary);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(27, 67, 50, 0.25);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 90;
+    }
+
+    .toast-msg.show {
+      display: inline-flex;
+    }
+
+    .loading-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--color-text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- CABECERA -->
+    <header>
+      <div class="brand">
+        <div class="logo-badge">
+          <i data-lucide="clipboard-list" style="width:22px;height:22px;"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">Comanda — Turma Bag</h1>
+          <div class="brand-sub">Control de Producción y Desglose por Pedido</div>
+        </div>
+      </div>
+      
+      <button class="btn-refresh" id="btnRefresh" onclick="fetchData()">
+        <i data-lucide="rotate-cw" style="width:14px;height:14px;" id="refreshIcon"></i>
+        Actualizar
+      </button>
+    </header>
+
+    <!-- TARJETAS DE MÉTRICAS -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label"><i data-lucide="shopping-bag" style="width:14px;height:14px;"></i> Bolsas Vendidas</span>
+        <span class="metric-val" id="totalBagsCount">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label"><i data-lucide="package" style="width:14px;height:14px;"></i> Items Totales</span>
+        <span class="metric-val" id="totalItemsCount">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label"><i data-lucide="clock" style="width:14px;height:14px;"></i> Pendientes de Hacer</span>
+        <span class="metric-val" id="totalPendingCount" style="color:#b45309;">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label"><i data-lucide="layers" style="width:14px;height:14px;"></i> Ítems Diferentes</span>
+        <span class="metric-val" id="totalVarieties">0</span>
+      </div>
+    </section>
+
+    <!-- PESTAÑAS DE NAVEGACIÓN -->
+    <nav class="tabs-nav">
+      <button type="button" class="tab-btn active" id="tabBtn-productos" onclick="switchTab('productos')">
+        <i data-lucide="croissant" style="width:15px;height:15px;"></i>
+        Productos
+        <span class="tab-count-pill" id="countPill-productos">0</span>
+      </button>
+      <button type="button" class="tab-btn" id="tabBtn-opcionales" onclick="switchTab('opcionales')">
+        <i data-lucide="plus-circle" style="width:15px;height:15px;"></i>
+        Opcionales
+        <span class="tab-count-pill" id="countPill-opcionales">0</span>
+      </button>
+      <button type="button" class="tab-btn" id="tabBtn-bebidas" onclick="switchTab('bebidas')">
+        <i data-lucide="wine" style="width:15px;height:15px;"></i>
+        Bebidas
+        <span class="tab-count-pill" id="countPill-bebidas">0</span>
+      </button>
+      <button type="button" class="tab-btn" id="tabBtn-bolso" onclick="switchTab('bolso')">
+        <i data-lucide="shopping-bag" style="width:15px;height:15px;"></i>
+        Bolso
+        <span class="tab-count-pill" id="countPill-bolso">0</span>
+      </button>
+      <button type="button" class="tab-btn" id="tabBtn-detallePedido" onclick="switchTab('detallePedido')">
+        <i data-lucide="list-checks" style="width:15px;height:15px;"></i>
+        Por Pedido
+      </button>
+    </nav>
+
+    <!-- PESTAÑA 1: PRODUCTOS (BAG-01 al BAG-07) -->
+    <div class="tab-pane active" id="pane-productos">
+      <div class="controls-bar">
+        <div class="search-card">
+          <i data-lucide="search" style="width:18px;height:18px;color:var(--color-text-muted);"></i>
+          <input type="text" id="search-productos" placeholder="Filtrar productos (BAG-01..07), organización o pedido..." oninput="onTabFilterChange('productos')">
+        </div>
+        <div class="sort-card">
+          <label for="status-productos"><i data-lucide="filter" style="width:14px;height:14px;"></i> Estado:</label>
+          <select id="status-productos" onchange="onTabFilterChange('productos')">
+            <option value="ALL">Todos</option>
+            <option value="PENDIENTES">Pendientes (Sin Hacer / En proceso)</option>
+            <option value="Sin Hacer">Sin Hacer</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Terminado">Terminado</option>
+            <option value="Listo para Entregar">Listo para Entregar</option>
+          </select>
+        </div>
+        <div class="sort-card">
+          <label for="sort-productos"><i data-lucide="arrow-up-down" style="width:14px;height:14px;"></i> Orden:</label>
+          <select id="sort-productos" onchange="onTabFilterChange('productos')">
+            <option value="qty-desc">Más pedidos</option>
+            <option value="pending-desc">Más pendientes</option>
+            <option value="id-asc">ID (A - Z)</option>
+            <option value="alpha-asc">Nombre (A - Z)</option>
+            <option value="alpha-desc">Nombre (Z - A)</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-list" id="list-productos">
+        <div class="loading-state">
+          <i data-lucide="loader" style="width:28px;height:28px;animation:spin 1.5s linear infinite;"></i>
+          <span>Conectando con la planilla de Google...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PESTAÑA 2: OPCIONALES (OPT-01 al OPT-05) -->
+    <div class="tab-pane" id="pane-opcionales">
+      <div class="controls-bar">
+        <div class="search-card">
+          <i data-lucide="search" style="width:18px;height:18px;color:var(--color-text-muted);"></i>
+          <input type="text" id="search-opcionales" placeholder="Filtrar opcionales (OPT-01..05), organización o pedido..." oninput="onTabFilterChange('opcionales')">
+        </div>
+        <div class="sort-card">
+          <label for="status-opcionales"><i data-lucide="filter" style="width:14px;height:14px;"></i> Estado:</label>
+          <select id="status-opcionales" onchange="onTabFilterChange('opcionales')">
+            <option value="ALL">Todos</option>
+            <option value="PENDIENTES">Pendientes (Sin Hacer / En proceso)</option>
+            <option value="Sin Hacer">Sin Hacer</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Terminado">Terminado</option>
+            <option value="Listo para Entregar">Listo para Entregar</option>
+          </select>
+        </div>
+        <div class="sort-card">
+          <label for="sort-opcionales"><i data-lucide="arrow-up-down" style="width:14px;height:14px;"></i> Orden:</label>
+          <select id="sort-opcionales" onchange="onTabFilterChange('opcionales')">
+            <option value="qty-desc">Más pedidos</option>
+            <option value="pending-desc">Más pendientes</option>
+            <option value="id-asc">ID (A - Z)</option>
+            <option value="alpha-asc">Nombre (A - Z)</option>
+            <option value="alpha-desc">Nombre (Z - A)</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-list" id="list-opcionales"></div>
+    </div>
+
+    <!-- PESTAÑA 3: BEBIDAS (BOT-01..04 y BAG-08) -->
+    <div class="tab-pane" id="pane-bebidas">
+      <div class="controls-bar">
+        <div class="search-card">
+          <i data-lucide="search" style="width:18px;height:18px;color:var(--color-text-muted);"></i>
+          <input type="text" id="search-bebidas" placeholder="Filtrar bebidas (BOT-01..04, BAG-08), organización o pedido..." oninput="onTabFilterChange('bebidas')">
+        </div>
+        <div class="sort-card">
+          <label for="status-bebidas"><i data-lucide="filter" style="width:14px;height:14px;"></i> Estado:</label>
+          <select id="status-bebidas" onchange="onTabFilterChange('bebidas')">
+            <option value="ALL">Todos</option>
+            <option value="PENDIENTES">Pendientes (Sin Hacer / En proceso)</option>
+            <option value="Sin Hacer">Sin Hacer</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Terminado">Terminado</option>
+            <option value="Listo para Entregar">Listo para Entregar</option>
+          </select>
+        </div>
+        <div class="sort-card">
+          <label for="sort-bebidas"><i data-lucide="arrow-up-down" style="width:14px;height:14px;"></i> Orden:</label>
+          <select id="sort-bebidas" onchange="onTabFilterChange('bebidas')">
+            <option value="qty-desc">Más pedidos</option>
+            <option value="pending-desc">Más pendientes</option>
+            <option value="id-asc">ID (A - Z)</option>
+            <option value="alpha-asc">Nombre (A - Z)</option>
+            <option value="alpha-desc">Nombre (Z - A)</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-list" id="list-bebidas"></div>
+    </div>
+
+    <!-- PESTAÑA 4: BOLSO (BAG-09, BOLSA-BASE, BOL-01, BOL-02) -->
+    <div class="tab-pane" id="pane-bolso">
+      <div class="controls-bar">
+        <div class="search-card">
+          <i data-lucide="search" style="width:18px;height:18px;color:var(--color-text-muted);"></i>
+          <input type="text" id="search-bolso" placeholder="Filtrar bolsos y apliques (BAG-09, BOLSA-BASE, BOL-01..02)..." oninput="onTabFilterChange('bolso')">
+        </div>
+        <div class="sort-card">
+          <label for="status-bolso"><i data-lucide="filter" style="width:14px;height:14px;"></i> Estado:</label>
+          <select id="status-bolso" onchange="onTabFilterChange('bolso')">
+            <option value="ALL">Todos</option>
+            <option value="PENDIENTES">Pendientes (Sin Hacer / En proceso)</option>
+            <option value="Sin Hacer">Sin Hacer</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Terminado">Terminado</option>
+            <option value="Listo para Entregar">Listo para Entregar</option>
+          </select>
+        </div>
+        <div class="sort-card">
+          <label for="sort-bolso"><i data-lucide="arrow-up-down" style="width:14px;height:14px;"></i> Orden:</label>
+          <select id="sort-bolso" onchange="onTabFilterChange('bolso')">
+            <option value="qty-desc">Más pedidos</option>
+            <option value="pending-desc">Más pendientes</option>
+            <option value="id-asc">ID (A - Z)</option>
+            <option value="alpha-asc">Nombre (A - Z)</option>
+            <option value="alpha-desc">Nombre (Z - A)</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-list" id="list-bolso"></div>
+    </div>
+
+    <!-- PESTAÑA 5: DETALLE DE PEDIDOS AGRUPADO POR ID_PEDIDO -->
+    <div class="tab-pane" id="pane-detallePedido">
+      <div class="controls-bar">
+        <div class="search-card">
+          <i data-lucide="search" style="width:18px;height:18px;color:var(--color-text-muted);"></i>
+          <input type="text" id="search-detallePedido" placeholder="Filtrar por ID pedido (TB-...), organización, contacto o ítem..." oninput="onTabFilterChange('detallePedido')">
+        </div>
+        <div class="sort-card">
+          <label for="status-detallePedido"><i data-lucide="filter" style="width:14px;height:14px;"></i> Estado:</label>
+          <select id="status-detallePedido" onchange="onTabFilterChange('detallePedido')">
+            <option value="ALL">Todos</option>
+            <option value="PENDIENTES">Pendientes (Sin Hacer / En proceso)</option>
+            <option value="Sin Hacer">Sin Hacer</option>
+            <option value="En proceso">En proceso</option>
+            <option value="Terminado">Terminado</option>
+            <option value="Listo para Entregar">Listo para Entregar</option>
+          </select>
+        </div>
+        <div class="sort-card">
+          <label for="sort-detallePedido"><i data-lucide="arrow-up-down" style="width:14px;height:14px;"></i> Orden:</label>
+          <select id="sort-detallePedido" onchange="onTabFilterChange('detallePedido')">
+            <option value="id-desc">ID Pedido (Más reciente)</option>
+            <option value="id-asc">ID Pedido (Más antiguo)</option>
+            <option value="pending-desc">Más pendientes</option>
+            <option value="org-asc">Organización (A - Z)</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-list" id="detallePorPedidoContainer"></div>
+    </div>
+
+    <!-- Sección de Pedidos Manuales / S.N -->
+    <div class="manual-orders-section" id="manualSection" style="display: none;">
+      <div class="manual-orders-card">
+        <div class="manual-header">
+          <div class="manual-header-title">
+            <i data-lucide="alert-triangle" style="width:18px;height:18px;color:#b45309;"></i>
+            Pedidos Manuales o Sin Número (S/N)
+          </div>
+          <span class="manual-badge" id="manualCountBadge">0</span>
+        </div>
+        <div class="manual-body" id="manualContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de actualización -->
+  <div class="toast-msg" id="toastMsg">
+    <i data-lucide="check-circle-2" style="width:16px;height:16px;"></i>
+    <span id="toastText">Estado actualizado</span>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFyHJILiMFflMc-mB3oKaR2gFO7OQwJC64YdjRBZ2GE8mrL8b7haf0wGVBtzu4QD9P/exec";
+
+    const ESTADOS_LIST = ["Sin Hacer", "En proceso", "Terminado", "Listo para Entregar"];
+
+    // Definición exacta de grupos por ID de Producto
+    const CATEGORY_RULES = {
+      productos: ["BAG-01", "BAG-02", "BAG-03", "BAG-04", "BAG-05", "BAG-06", "BAG-07"],
+      opcionales: ["OPT-01", "OPT-02", "OPT-03", "OPT-04", "OPT-05"],
+      bebidas: ["BOT-01", "BOT-02", "BOT-03", "BOT-04", "BAG-08"],
+      bolso: ["BAG-09", "BOLSA-BASE", "BOL-01", "BOL-02"]
+    };
+
+    let currentTab = 'productos';
+    let rawPedidosCabecera = [];
+    let rawDetallePedidos = [];
+    let aggregatedProducts = [];
+    let groupedDetalleByOrder = [];
+    let manualOrdersList = [];
+    let openProductKeys = new Set();
+    let openOrderKeys = new Set();
+
+    function normalizeStr(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function showToast(text, isError = false) {
+      const toast = document.getElementById('toastMsg');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = text;
+      toast.style.backgroundColor = isError ? '#b91c1c' : 'var(--color-primary)';
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    function getCategoryForProductId(rawId) {
+      const id = String(rawId || "").trim().toUpperCase();
+      if (CATEGORY_RULES.productos.includes(id)) return 'productos';
+      if (CATEGORY_RULES.opcionales.includes(id)) return 'opcionales';
+      if (CATEGORY_RULES.bebidas.includes(id)) return 'bebidas';
+      if (CATEGORY_RULES.bolso.includes(id)) return 'bolso';
+
+      // Respaldo por prefijo si se agregan números correlativos
+      if (id.startsWith("OPT-")) return 'opcionales';
+      if (id.startsWith("BOT-")) return 'bebidas';
+      if (id.startsWith("BOL-") || id === "BOLSA-BASE") return 'bolso';
+      if (id.startsWith("BAG-")) return 'productos';
+      return 'productos';
+    }
+
+    window.switchTab = function(tabName) {
+      currentTab = tabName;
+      const allTabs = ['productos', 'opcionales', 'bebidas', 'bolso', 'detallePedido'];
+      allTabs.forEach(t => {
+        const btn = document.getElementById(`tabBtn-${t}`);
+        const pane = document.getElementById(`pane-${t}`);
+        if (btn) btn.classList.toggle('active', t === tabName);
+        if (pane) pane.classList.toggle('active', t === tabName);
+      });
+      renderCurrentTab();
+    };
+
+    window.onTabFilterChange = function(tabName) {
+      renderTab(tabName);
+    };
+
+    async function fetchData() {
+      const btn = document.getElementById('btnRefresh');
+      const icon = document.getElementById('refreshIcon');
+      btn.disabled = true;
+      if (icon) icon.style.animation = 'spin 1s linear infinite';
+
+      const container = document.getElementById('list-productos');
+      if (aggregatedProducts.length === 0) {
+        container.innerHTML = `
+          <div class="loading-state">
+            <i data-lucide="loader" style="width:28px;height:28px;animation:spin 1.5s linear infinite;"></i>
+            <span>Cargando y consolidando pedidos...</span>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL);
+        const data = await response.json();
+
+        if (data && data.status === "success") {
+          rawPedidosCabecera = data.pedidos || [];
+          rawDetallePedidos = data.detallePedidos || [];
+          processAllData(rawDetallePedidos, rawPedidosCabecera);
+        } else {
+          showError("La planilla respondió pero no se pudo leer el listado.");
+        }
+      } catch (err) {
+        console.error(err);
+        showError("Error de conexión: No se pudieron obtener los datos de la planilla.");
+      } finally {
+        btn.disabled = false;
+        if (icon) icon.style.animation = 'none';
+      }
+    }
+
+    function normalizeEstado(raw) {
+      const s = normalizeStr(raw);
+      if (s === "en proceso") return "En proceso";
+      if (s === "terminado") return "Terminado";
+      if (s === "listo para entregar") return "Listo para Entregar";
+      return "Sin Hacer";
+    }
+
+    function getEstadoClass(estado) {
+      const s = normalizeStr(estado);
+      if (s === "en proceso") return "estado-en-proceso";
+      if (s === "terminado") return "estado-terminado";
+      if (s === "listo para entregar") return "estado-listo";
+      return "estado-sin-hacer";
+    }
+
+    function processAllData(detalleList, pedidosCabecera) {
+      const productTotals = {};
+      const ordersMap = {};
+      manualOrdersList = [];
+
+      const cabeceraByOrderId = {};
+      pedidosCabecera.forEach((pedido, idx) => {
+        const rawOrderId = String(pedido.orderId || "").trim();
+        if (rawOrderId) {
+          cabeceraByOrderId[rawOrderId] = pedido;
+        }
+
+        const isManual = !rawOrderId || rawOrderId.toUpperCase() === "S/N" || !rawOrderId.toUpperCase().startsWith("TB-");
+        if (isManual && (pedido.detalleContenido || pedido.detalleOpcionales)) {
+          manualOrdersList.push({
+            id: `MAN-${idx + 1}`,
+            orderId: rawOrderId || "S/N",
+            organizacion: pedido.organizacion || "Sin organización",
+            nombreApellido: pedido.nombreApellido || "Anónimo",
+            telefono: pedido.telefono || "",
+            cantBolsas: Number(pedido.cantBolsas) || 0,
+            resumen: `${pedido.detalleContenido || ''} ${pedido.detalleOpcionales && pedido.detalleOpcionales !== 'Sin opcionales' ? '| Extras: ' + pedido.detalleOpcionales : ''}`
+          });
+        }
+      });
+
+      detalleList.forEach(item => {
+        const rawOrderId = String(item.orderId || "").trim() || "S/N";
+        const nombreProd = String(item.producto || "").trim();
+        const idProd = String(item.idProducto || "").trim();
+        const cantidad = Number(item.cantidad) || 0;
+        const estadoNorm = normalizeEstado(item.estado);
+
+        if (!nombreProd) return;
+
+        const isManual = rawOrderId === "S/N" || !rawOrderId.toUpperCase().startsWith("TB-");
+        const isPendiente = estadoNorm === "Sin Hacer" || estadoNorm === "En proceso";
+        const categoria = getCategoryForProductId(idProd);
+
+        // A. Agrupación por Producto
+        const prodKey = normalizeStr(`${idProd}_${nombreProd}`);
+        if (!productTotals[prodKey]) {
+          productTotals[prodKey] = {
+            key: prodKey,
+            idProducto: idProd,
+            categoria,
+            nombre: nombreProd,
+            totalCantidad: 0,
+            cantidadPendiente: 0,
+            pedidosDetalle: []
+          };
+        }
+
+        productTotals[prodKey].totalCantidad += cantidad;
+        if (isPendiente) {
+          productTotals[prodKey].cantidadPendiente += cantidad;
+        }
+
+        const rowObj = {
+          rowIndex: item.rowIndex,
+          fecha: item.fecha || "",
+          orderId: rawOrderId,
+          isManual,
+          organizacion: item.organizacion || "",
+          nombreApellido: item.nombreApellido || "Anónimo",
+          idProducto: idProd,
+          producto: nombreProd,
+          cantidad,
+          estado: estadoNorm,
+          observaciones: item.observaciones || ""
+        };
+
+        productTotals[prodKey].pedidosDetalle.push(rowObj);
+
+        // B. Agrupación por ID_Pedido
+        if (!ordersMap[rawOrderId]) {
+          const cab = cabeceraByOrderId[rawOrderId] || {};
+          ordersMap[rawOrderId] = {
+            orderId: rawOrderId,
+            fecha: item.fecha || cab.fecha || "",
+            organizacion: item.organizacion || cab.organizacion || "Sin organización",
+            nombreApellido: item.nombreApellido || cab.nombreApellido || "Anónimo",
+            fechaEntrega: cab.fechaEntrega || "",
+            cantBolsas: Number(cab.cantBolsas) || 0,
+            observaciones: item.observaciones || cab.observaciones || "",
+            totalUnidades: 0,
+            pendientesUnidades: 0,
+            items: []
+          };
+        }
+
+        ordersMap[rawOrderId].totalUnidades += cantidad;
+        if (isPendiente) {
+          ordersMap[rawOrderId].pendientesUnidades += cantidad;
+        }
+        ordersMap[rawOrderId].items.push(rowObj);
+      });
+
+      aggregatedProducts = Object.values(productTotals);
+
+      groupedDetalleByOrder = Object.values(ordersMap).sort((a, b) =>
+        b.orderId.localeCompare(a.orderId, 'es', { numeric: true })
+      );
+
+      renderMetrics(pedidosCabecera);
+      updateTabCountPills();
+      renderAllTabs();
+    }
+
+    function updateTabCountPills() {
+      ['productos', 'opcionales', 'bebidas', 'bolso'].forEach(cat => {
+        const totalUnits = aggregatedProducts
+          .filter(p => p.categoria === cat)
+          .reduce((sum, p) => sum + p.totalCantidad, 0);
+        const pill = document.getElementById(`countPill-${cat}`);
+        if (pill) pill.textContent = totalUnits;
+      });
+    }
+
+    function renderMetrics(pedidosCabecera) {
+      const totalBags = pedidosCabecera.reduce((sum, p) => sum + (Number(p.cantBolsas) || 0), 0);
+      const totalItems = aggregatedProducts.reduce((sum, p) => sum + p.totalCantidad, 0);
+      const totalPending = aggregatedProducts.reduce((sum, p) => sum + p.cantidadPendiente, 0);
+
+      document.getElementById('totalBagsCount').textContent = totalBags.toLocaleString('es-AR');
+      document.getElementById('totalItemsCount').textContent = totalItems.toLocaleString('es-AR');
+      document.getElementById('totalPendingCount').textContent = totalPending.toLocaleString('es-AR');
+      document.getElementById('totalVarieties').textContent = aggregatedProducts.length;
+    }
+
+    function buildEstadoControlsHtml(det) {
+      const estadoClass = getEstadoClass(det.estado);
+      const optionsHtml = ESTADOS_LIST.map(est => `
+        <option value="${est}" ${det.estado === est ? 'selected' : ''}>${est}</option>
+      `).join('');
+      const isLastState = det.estado === "Listo para Entregar";
+
+      return `
+        <div class="estado-control-wrap" onclick="event.stopPropagation()">
+          <select
+            class="estado-select ${estadoClass}"
+            aria-label="Cambiar estado"
+            onchange="cambiarEstadoDetalle(this, ${det.rowIndex}, '${escapeAttr(det.orderId)}', '${escapeAttr(det.idProducto)}', '${escapeAttr(det.producto)}', this.value)"
+          >
+            ${optionsHtml}
+          </select>
+          <button
+            type="button"
+            class="btn-next-estado"
+            title="Avanzar al siguiente estado"
+            ${isLastState ? 'disabled' : ''}
+            onclick="avanzarEstadoDetalle(this, ${det.rowIndex}, '${escapeAttr(det.orderId)}', '${escapeAttr(det.idProducto)}', '${escapeAttr(det.producto)}', '${escapeAttr(det.estado)}')"
+          >
+            <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderCategoryProductsList(categoryKey, list) {
+      const container = document.getElementById(`list-${categoryKey}`);
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="loading-state">
+            <i data-lucide="package-open" style="width:32px;height:32px;"></i>
+            <span>No hay ítems en esta categoría que coincidan con los filtros.</span>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = list.map((item) => {
+        const isOpen = openProductKeys.has(item.key);
+        const safeKeyAttr = encodeURIComponent(item.key);
+
+        const rowsHtml = item.pedidosDetalle.map((det) => `
+          <div class="breakdown-row">
+            <div class="breakdown-left">
+              <span class="order-tag" style="${det.isManual ? 'background:#fef3c7; color:#92400e;' : ''}">
+                ${det.orderId}
+              </span>
+              <div class="buyer-info">
+                <span class="buyer-org">${det.organizacion || det.nombreApellido}</span>
+                <span class="buyer-sub">${det.nombreApellido}${det.fecha ? ' · ' + det.fecha : ''}</span>
+                ${det.observaciones ? `<span class="buyer-obs">${det.observaciones}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="breakdown-right">
+              <span class="order-qty-pill">${det.cantidad} un.</span>
+              ${buildEstadoControlsHtml(det)}
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="summary-item-card ${isOpen ? 'open' : ''}" data-prod-key="${safeKeyAttr}">
+            <div class="summary-item-header" onclick="toggleProductCard('${safeKeyAttr}')">
+              <div class="item-main-info">
+                <div class="item-name-row">
+                  <span class="item-name">${item.nombre}</span>
+                  ${item.idProducto ? `<span class="item-id-pill">${item.idProducto}</span>` : ''}
+                </div>
+                <div class="item-sub-meta">
+                  <span>${item.pedidosDetalle.length} pedido${item.pedidosDetalle.length > 1 ? 's' : ''} con</span>
+                  ${item.cantidadPendiente > 0
+                    ? `<span class="pending-mini-badge"><i data-lucide="clock" style="width:11px;height:11px;"></i> ${item.cantidadPendiente} unidades pendientes</span>`
+                    : `<span class="done-mini-badge"><i data-lucide="check" style="width:11px;height:11px;"></i> Todo listo</span>`
+                  }
+                </div>
+              </div>
+
+              <div class="item-stats-badges">
+                <div class="badge-qty">
+                  <i data-lucide="layers" style="width:14px;height:14px;"></i>
+                  ${item.totalCantidad} un.
+                </div>
+                <i data-lucide="chevron-down" class="chevron-icon" style="width:18px;height:18px;"></i>
+              </div>
+            </div>
+
+            <div class="breakdown-table-wrap">
+              <div class="breakdown-title">Pedidos que lo componen (${item.pedidosDetalle.length}):</div>
+              <div class="breakdown-list">
+                ${rowsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderDetallePorPedido(list) {
+      const container = document.getElementById('detallePorPedidoContainer');
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="loading-state">
+            <i data-lucide="inbox" style="width:32px;height:32px;"></i>
+            <span>No hay detalles de pedido que coincidan con la búsqueda.</span>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = list.map(order => {
+        const isOpen = openOrderKeys.has(order.orderId);
+        const safeOrderAttr = encodeURIComponent(order.orderId);
+
+        const itemsHtml = order.items.map(det => `
+          <div class="breakdown-row">
+            <div class="breakdown-left">
+              ${det.idProducto ? `<span class="item-id-pill">${det.idProducto}</span>` : ''}
+              <div class="buyer-info">
+                <span class="buyer-org">${det.producto}</span>
+                ${det.observaciones ? `<span class="buyer-obs">${det.observaciones}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="breakdown-right">
+              <span class="order-qty-pill">${det.cantidad} un.</span>
+              ${buildEstadoControlsHtml(det)}
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <div class="summary-item-card ${isOpen ? 'open' : ''}" data-order-key="${safeOrderAttr}">
+            <div class="summary-item-header" onclick="toggleOrderCard('${safeOrderAttr}')">
+              <div class="item-main-info">
+                <div class="item-name-row">
+                  <span class="item-name">${order.organizacion}</span>
+                  <span class="item-id-pill">${order.orderId}</span>
+                </div>
+                <div class="item-sub-meta">
+                  <span>${order.nombreApellido}${order.fecha ? ' · ' + order.fecha : ''}</span>
+                  ${order.fechaEntrega ? `<span>· Entrega: <strong>${order.fechaEntrega}</strong></span>` : ''}
+                  ${order.pendientesUnidades > 0
+                    ? `<span class="pending-mini-badge"><i data-lucide="clock" style="width:11px;height:11px;"></i> ${order.pendientesUnidades} un. pendientes</span>`
+                    : `<span class="done-mini-badge"><i data-lucide="check" style="width:11px;height:11px;"></i> Pedido listo</span>`
+                  }
+                </div>
+              </div>
+
+              <div class="item-stats-badges">
+                ${order.cantBolsas > 0 ? `<div class="badge-bags"><i data-lucide="shopping-bag" style="width:13px;height:13px;"></i> ${order.cantBolsas} bolsas</div>` : ''}
+                <div class="badge-qty">
+                  <i data-lucide="package" style="width:14px;height:14px;"></i>
+                  ${order.totalUnidades} un.
+                </div>
+                <i data-lucide="chevron-down" class="chevron-icon" style="width:18px;height:18px;"></i>
+              </div>
+            </div>
+
+            <div class="breakdown-table-wrap">
+              <div class="breakdown-title">Ítems del pedido (${order.items.length}):</div>
+              <div class="breakdown-list">
+                ${itemsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.avanzarEstadoDetalle = function(btnEl, rowIndex, orderId, idProducto, producto, estadoActual) {
+      const idx = ESTADOS_LIST.indexOf(estadoActual);
+      if (idx === -1 || idx >= ESTADOS_LIST.length - 1) return;
+      const siguienteEstado = ESTADOS_LIST[idx + 1];
+      const selectEl = btnEl.parentElement.querySelector('select');
+      if (selectEl) {
+        selectEl.value = siguienteEstado;
+        cambiarEstadoDetalle(selectEl, rowIndex, orderId, idProducto, producto, siguienteEstado);
+      }
+    };
+
+    window.cambiarEstadoDetalle = async function(selectEl, rowIndex, orderId, idProducto, producto, nuevoEstado) {
+      const wrap = selectEl.parentElement;
+      const btnNext = wrap ? wrap.querySelector('.btn-next-estado') : null;
+
+      selectEl.disabled = true;
+      if (btnNext) btnNext.disabled = true;
+
+      selectEl.className = `estado-select ${getEstadoClass(nuevoEstado)}`;
+
+      const targetItem = rawDetallePedidos.find(d =>
+        (d.rowIndex === rowIndex && d.orderId === orderId) ||
+        (d.orderId === orderId && d.producto === producto && d.idProducto === idProducto)
+      );
+      if (targetItem) {
+        targetItem.estado = nuevoEstado;
+      }
+
+      processAllData(rawDetallePedidos, rawPedidosCabecera);
+      showToast(`Guardando: ${nuevoEstado}...`);
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'updateDetalleEstado',
+            rowIndex,
+            orderId,
+            idProducto,
+            producto,
+            nuevoEstado
+          })
+        });
+        const json = await res.json();
+        if (json && json.status === 'success') {
+          showToast(`Actualizado a "${nuevoEstado}"`);
+        } else {
+          throw new Error(json?.message || 'Error');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("Error al guardar en la planilla. Reintentá.", true);
+      }
+    };
+
+    function renderManualOrders(list) {
+      const section = document.getElementById('manualSection');
+      const container = document.getElementById('manualContainer');
+      const badge = document.getElementById('manualCountBadge');
+
+      if (!list || list.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+
+      section.style.display = 'flex';
+      badge.textContent = `${list.length} pedido${list.length > 1 ? 's' : ''}`;
+
+      container.innerHTML = list.map(item => `
+        <div class="manual-item-row">
+          <div class="manual-item-top">
+            <div>
+              <span class="manual-sn-tag">${item.orderId}</span>
+              <strong style="margin-left: 6px;">${item.organizacion}</strong>
+              <span style="font-size:0.76rem; color:var(--color-text-muted);"> — ${item.nombreApellido}${item.telefono ? ` (${item.telefono})` : ''}</span>
+            </div>
+            <div style="font-weight: 800; color: var(--color-primary);">
+              ${item.cantBolsas} bolsas
+            </div>
+          </div>
+          <div class="manual-resumen">
+            ${item.resumen}
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.toggleProductCard = function(encodedKey) {
+      const key = decodeURIComponent(encodedKey);
+      if (openProductKeys.has(key)) {
+        openProductKeys.delete(key);
+      } else {
+        openProductKeys.add(key);
+      }
+      document.querySelectorAll(`.summary-item-card[data-prod-key="${encodedKey}"]`).forEach(card => {
+        card.classList.toggle('open');
+      });
+    };
+
+    window.toggleOrderCard = function(encodedKey) {
+      const key = decodeURIComponent(encodedKey);
+      if (openOrderKeys.has(key)) {
+        openOrderKeys.delete(key);
+      } else {
+        openOrderKeys.add(key);
+      }
+      const card = document.querySelector(`.summary-item-card[data-order-key="${encodedKey}"]`);
+      if (card) card.classList.toggle('open');
+    };
+
+    function renderTab(tabName) {
+      const searchEl = document.getElementById(`search-${tabName}`);
+      const statusEl = document.getElementById(`status-${tabName}`);
+      const sortEl = document.getElementById(`sort-${tabName}`);
+
+      const q = normalizeStr(searchEl ? searchEl.value : '');
+      const statusFilter = statusEl ? statusEl.value : 'ALL';
+      const sortType = sortEl ? sortEl.value : 'qty-desc';
+
+      if (tabName === 'detallePedido') {
+        const filteredOrdersDetalle = groupedDetalleByOrder.map(order => {
+          const matchesOrderHeader =
+            !q ||
+            normalizeStr(order.orderId).includes(q) ||
+            normalizeStr(order.organizacion).includes(q) ||
+            normalizeStr(order.nombreApellido).includes(q);
+
+          const matchingItems = order.items.filter(det => {
+            const matchesSearchItem =
+              matchesOrderHeader ||
+              normalizeStr(det.producto).includes(q) ||
+              normalizeStr(det.idProducto).includes(q) ||
+              normalizeStr(det.observaciones).includes(q);
+
+            let matchesStatus = true;
+            if (statusFilter === "PENDIENTES") {
+              matchesStatus = det.estado === "Sin Hacer" || det.estado === "En proceso";
+            } else if (statusFilter !== "ALL") {
+              matchesStatus = det.estado === statusFilter;
+            }
+
+            return matchesSearchItem && matchesStatus;
+          });
+
+          const totalUnidades = matchingItems.reduce((acc, i) => acc + i.cantidad, 0);
+          const pendientesUnidades = matchingItems
+            .filter(i => i.estado === "Sin Hacer" || i.estado === "En proceso")
+            .reduce((acc, i) => acc + i.cantidad, 0);
+
+          return {
+            ...order,
+            totalUnidades,
+            pendientesUnidades,
+            items: matchingItems
+          };
+        }).filter(order => order.items.length > 0);
+
+        filteredOrdersDetalle.sort((a, b) => {
+          switch (sortType) {
+            case 'id-asc':
+              return a.orderId.localeCompare(b.orderId, 'es', { numeric: true });
+            case 'pending-desc':
+              return b.pendientesUnidades - a.pendientesUnidades || b.totalUnidades - a.totalUnidades;
+            case 'org-asc':
+              return a.organizacion.localeCompare(b.organizacion, 'es', { sensitivity: 'base' });
+            case 'id-desc':
+            default:
+              return b.orderId.localeCompare(a.orderId, 'es', { numeric: true });
+          }
+        });
+
+        renderDetallePorPedido(filteredOrdersDetalle);
+        return;
+      }
+
+      // Pestañas de categorías: productos, opcionales, bebidas, bolso
+      let filteredProducts = aggregatedProducts
+        .filter(item => item.categoria === tabName)
+        .map(item => {
+          const matchesProductName = !q || normalizeStr(item.nombre).includes(q) || normalizeStr(item.idProducto).includes(q);
+
+          const matchingRows = item.pedidosDetalle.filter(d => {
+            const matchesSearchRow =
+              matchesProductName ||
+              normalizeStr(d.organizacion).includes(q) ||
+              normalizeStr(d.nombreApellido).includes(q) ||
+              normalizeStr(d.orderId).includes(q) ||
+              normalizeStr(d.observaciones).includes(q);
+
+            let matchesStatus = true;
+            if (statusFilter === "PENDIENTES") {
+              matchesStatus = d.estado === "Sin Hacer" || d.estado === "En proceso";
+            } else if (statusFilter !== "ALL") {
+              matchesStatus = d.estado === statusFilter;
+            }
+
+            return matchesSearchRow && matchesStatus;
+          });
+
+          const filteredQty = matchingRows.reduce((acc, r) => acc + r.cantidad, 0);
+          const filteredPending = matchingRows
+            .filter(r => r.estado === "Sin Hacer" || r.estado === "En proceso")
+            .reduce((acc, r) => acc + r.cantidad, 0);
+
+          return {
+            ...item,
+            totalCantidad: filteredQty,
+            cantidadPendiente: filteredPending,
+            pedidosDetalle: matchingRows
+          };
+        })
+        .filter(item => item.pedidosDetalle.length > 0);
+
+      filteredProducts.sort((a, b) => {
+        switch (sortType) {
+          case 'pending-desc':
+            return b.cantidadPendiente - a.cantidadPendiente || b.totalCantidad - a.totalCantidad;
+          case 'id-asc':
+            return a.idProducto.localeCompare(b.idProducto, 'es', { numeric: true });
+          case 'alpha-asc':
+            return a.nombre.localeCompare(b.nombre, 'es', { sensitivity: 'base' });
+          case 'alpha-desc':
+            return b.nombre.localeCompare(a.nombre, 'es', { sensitivity: 'base' });
+          case 'qty-desc':
+          default:
+            return b.totalCantidad - a.totalCantidad;
+        }
+      });
+
+      renderCategoryProductsList(tabName, filteredProducts);
+    }
+
+    function renderAllTabs() {
+      ['productos', 'opcionales', 'bebidas', 'bolso', 'detallePedido'].forEach(t => renderTab(t));
+      renderManualOrders(manualOrdersList);
+    }
+
+    function renderCurrentTab() {
+      renderTab(currentTab);
+    }
+
+    function showError(msg) {
+      const container = document.getElementById('list-productos');
+      container.innerHTML = `
+        <div class="loading-state" style="color:#b91c1c;">
+          <i data-lucide="alert-circle" style="width:32px;height:32px;"></i>
+          <span>${msg}</span>
+        </div>`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    fetchData();
+  </script>
+</body>
+</html>
