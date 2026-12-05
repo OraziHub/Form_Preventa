@@ -1177,7 +1177,7 @@
             </select>
           </div>
 
-          <p class="section-subtitle" style="margin-top:4px;">También podés sumar botellas adicionales (costo extra por unidad):</p>
+          <p class="section-subtitle" style="margin-top:4px;">También podés <strong>sumar botellas adicionales</strong> (costo extra por unidad):</p>
           <div class="product-list" id="listBebidasExtras"></div>
         </div>
       </section>
@@ -1523,7 +1523,8 @@
       }
 
       selectBebidaIncluida.innerHTML =
-        `<option value="Elegir Bebida">Elegir Bebida</option>` +
+        `<option value="Elegir Bebida">ELEGIR</option>` +
+        `<option value="Sin Bebida">Sin Bebida</option>` +
         bebidasBot
           .map(b => `<option value="${b.id} - ${b.nombre}">${b.nombre}</option>`)
           .join('');
