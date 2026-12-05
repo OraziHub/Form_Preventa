@@ -1215,7 +1215,7 @@
         </div>
 
         <div class="accordion-body">
-          <div><img id="Turmabag_img" src="/turmabags_apliques.png" alt="Banner Turma Bag"></div>
+          <div><img id="Turmabag_img" src="/estampado_girasol.png" alt="Banner Turma Bag"></div>
           <div class="product-list" id="listBolsaMultiuso"></div>
         </div>
       </section>
@@ -1522,9 +1522,11 @@
         return;
       }
 
-      selectBebidaIncluida.innerHTML = bebidasBot
-        .map(b => `<option value="${b.id} - ${b.nombre}">${b.nombre}</option>`)
-        .join('') + `<option value="Sin bebida incluida">Sin bebida incluida (Descontar botella desde Editar)</option>`;
+      selectBebidaIncluida.innerHTML =
+        `<option value="Elegir Bebida">Elegir Bebida</option>` +
+        bebidasBot
+          .map(b => `<option value="${b.id} - ${b.nombre}">${b.nombre}</option>`)
+          .join('');
 
       if (prevVal && Array.from(selectBebidaIncluida.options).some(o => o.value === prevVal)) {
         selectBebidaIncluida.value = prevVal;
