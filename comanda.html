@@ -182,11 +182,10 @@
     }
 
     .tab-btn.active {
-    background: var(--color-primary);
-    color: var(--color-accent-light);
-    box-shadow: 0 2px 6px rgba(27, 67, 50, 0.08);
+      background: var(--color-primary);
+      color: var(--color-accent-light);
+      box-shadow: 0 2px 6px rgba(27, 67, 50, 0.08);
     }
-    
 
     .tab-count-pill {
       font-size: 0.7rem;
@@ -742,11 +741,11 @@
         <span class="metric-val" id="totalPendingCount" style="color:#b45309;">0</span> de <span class="metric-val" id="totalItemsCount">0</span>
         </span>
       </div>
-      <div class="metric-card" style="display: none";>
+      <div class="metric-card" style="display: none;">
         <span class="metric-label"><i data-lucide="clock" style="width:14px;height:14px;"></i> Pendientes de Hacer</span>
-        <span class="metric-val" id="totalPendingCount" style="color:#b45309;">0</span>
+        <span class="metric-val" id="totalPendingCountHidden" style="color:#b45309;">0</span>
       </div>
-      <div class="metric-card" style="display: none";>
+      <div class="metric-card" style="display: none;">
         <span class="metric-label"><i data-lucide="layers" style="width:14px;height:14px;"></i> Ítems Diferentes</span>
         <span class="metric-val" id="totalVarieties">0</span>
       </div>
@@ -810,7 +809,7 @@
           </select>
         </div>
       </div>
-    <span class="sep"></span>
+      <span class="sep"></span>
 
       <div class="products-list" id="list-productos">
         <div class="loading-state">
@@ -848,7 +847,7 @@
           </select>
         </div>
       </div>
-    <span class="sep"></span>
+      <span class="sep"></span>
 
       <div class="products-list" id="list-opcionales"></div>
     </div>
@@ -881,17 +880,17 @@
           </select>
         </div>
       </div>
-    <span class="sep"></span>
+      <span class="sep"></span>
 
       <div class="products-list" id="list-bebidas"></div>
     </div>
 
-    <!-- PESTAÑA 4: BOLSO (BAG-09, BOLSA-BASE, BOL-01, BOL-02) -->
+    <!-- PESTAÑA 4: BOLSO (BAG-09, BOL-01, BOL-02 — excluye BOLSA-BASE) -->
     <div class="tab-pane" id="pane-bolso">
       <div class="controls-bar">
         <div class="search-card">
           <i data-lucide="search" style="width:18px;height:18px;color:var(--color-text-muted);"></i>
-          <input type="text" id="search-bolso" placeholder="Filtrar bolsos y apliques (BAG-09, BOLSA-BASE, BOL-01..02)..." oninput="onTabFilterChange('bolso')">
+          <input type="text" id="search-bolso" placeholder="Filtrar bolsos y apliques (BAG-09, BOL-01..02)..." oninput="onTabFilterChange('bolso')">
         </div>
         <div class="sort-card">
           <label for="status-bolso"><i data-lucide="filter" style="width:14px;height:14px;"></i> Estado:</label>
@@ -914,7 +913,7 @@
           </select>
         </div>
       </div>
-    <span class="sep"></span>
+      <span class="sep"></span>
 
       <div class="products-list" id="list-bolso"></div>
     </div>
@@ -939,15 +938,15 @@
         <div class="sort-card">
           <label for="sort-detallePedido"><i data-lucide="arrow-up-down" style="width:14px;height:14px;"></i> Orden:</label>
           <select id="sort-detallePedido" onchange="onTabFilterChange('detallePedido')">
-            <option value="id-desc">ID Pedido (Más reciente)</option>
-            <option value="id-asc">ID Pedido (Más antiguo)</option>
+            <option value="fecha-desc">Fecha creación (Más reciente)</option>
+            <option value="fecha-asc">Fecha creación (Más antiguo)</option>
             <option value="entrega-asc">Fecha de Entrega (Más cercana)</option>
             <option value="pending-desc">Más pendientes</option>
             <option value="org-asc">Organización (A - Z)</option>
           </select>
         </div>
       </div>
-    <span class="sep"></span>
+      <span class="sep"></span>
 
       <div class="products-list" id="detallePorPedidoContainer"></div>
     </div>
@@ -978,13 +977,15 @@
 
     const ESTADOS_LIST = ["Sin Hacer", "En proceso", "Listo para Entregar"];
 
-    // Definición exacta de grupos por ID de Producto
+    // Definición exacta de grupos por ID de Producto (BOLSA-BASE excluido)
     const CATEGORY_RULES = {
       productos: ["BAG-01", "BAG-02", "BAG-03", "BAG-04", "BAG-05", "BAG-06", "BAG-07"],
       opcionales: ["OPT-01", "OPT-02", "OPT-03", "OPT-04", "OPT-05"],
       bebidas: ["BOT-01", "BOT-02", "BOT-03", "BOT-04", "BAG-08"],
-      bolso: ["BAG-09", "BOLSA-BASE", "BOL-01", "BOL-02"]
+      bolso: ["BAG-09", "BOL-01", "BOL-02"]
     };
+
+    const EXCLUDED_CATEGORY_IDS = new Set(["BOLSA-BASE"]);
 
     let currentTab = 'productos';
     let rawPedidosCabecera = [];
@@ -1021,6 +1022,28 @@
       return isNaN(parsed) ? Number.MAX_SAFE_INTEGER : parsed;
     }
 
+    function parseFechaCreacionTimestamp(str) {
+      const clean = String(str || "").trim();
+      if (!clean) return 0;
+      const [datePart, timePart] = clean.split(/\s+/);
+      const parts = (datePart || "").split(/[\/\-]/);
+      if (parts.length === 3) {
+        let hours = 0;
+        let minutes = 0;
+        if (timePart) {
+          const tParts = timePart.split(':');
+          hours = Number(tParts[0]) || 0;
+          minutes = Number(tParts[1]) || 0;
+        }
+        if (parts[0].length === 4) {
+          return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), hours, minutes).getTime() || 0;
+        }
+        return new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0]), hours, minutes).getTime() || 0;
+      }
+      const parsed = Date.parse(clean);
+      return isNaN(parsed) ? 0 : parsed;
+    }
+
     function showToast(text, isError = false) {
       const toast = document.getElementById('toastMsg');
       const toastText = document.getElementById('toastText');
@@ -1035,6 +1058,8 @@
 
     function getCategoryForProductId(rawId) {
       const id = String(rawId || "").trim().toUpperCase();
+      if (EXCLUDED_CATEGORY_IDS.has(id)) return null;
+
       if (CATEGORY_RULES.productos.includes(id)) return 'productos';
       if (CATEGORY_RULES.opcionales.includes(id)) return 'opcionales';
       if (CATEGORY_RULES.bebidas.includes(id)) return 'bebidas';
@@ -1043,7 +1068,7 @@
       // Respaldo por prefijo si se agregan números correlativos
       if (id.startsWith("OPT-")) return 'opcionales';
       if (id.startsWith("BOT-")) return 'bebidas';
-      if (id.startsWith("BOL-") || id === "BOLSA-BASE") return 'bolso';
+      if (id.startsWith("BOL-")) return 'bolso';
       if (id.startsWith("BAG-")) return 'productos';
       return 'productos';
     }
@@ -1155,25 +1180,6 @@
         const cab = cabeceraByOrderId[rawOrderId] || {};
         const fechaEntrega = item.fechaEntrega || cab.fechaEntrega || "";
 
-        // A. Agrupación por Producto
-        const prodKey = normalizeStr(`${idProd}_${nombreProd}`);
-        if (!productTotals[prodKey]) {
-          productTotals[prodKey] = {
-            key: prodKey,
-            idProducto: idProd,
-            categoria,
-            nombre: nombreProd,
-            totalCantidad: 0,
-            cantidadPendiente: 0,
-            pedidosDetalle: []
-          };
-        }
-
-        productTotals[prodKey].totalCantidad += cantidad;
-        if (isPendiente) {
-          productTotals[prodKey].cantidadPendiente += cantidad;
-        }
-
         const rowObj = {
           rowIndex: item.rowIndex,
           fecha: item.fecha || "",
@@ -1189,7 +1195,28 @@
           observaciones: item.observaciones || ""
         };
 
-        productTotals[prodKey].pedidosDetalle.push(rowObj);
+        // A. Agrupación por Producto (excluye IDs como BOLSA-BASE cuya categoría es null)
+        if (categoria !== null) {
+          const prodKey = normalizeStr(`${idProd}_${nombreProd}`);
+          if (!productTotals[prodKey]) {
+            productTotals[prodKey] = {
+              key: prodKey,
+              idProducto: idProd,
+              categoria,
+              nombre: nombreProd,
+              totalCantidad: 0,
+              cantidadPendiente: 0,
+              pedidosDetalle: []
+            };
+          }
+
+          productTotals[prodKey].totalCantidad += cantidad;
+          if (isPendiente) {
+            productTotals[prodKey].cantidadPendiente += cantidad;
+          }
+
+          productTotals[prodKey].pedidosDetalle.push(rowObj);
+        }
 
         // B. Agrupación por ID_Pedido
         if (!ordersMap[rawOrderId]) {
@@ -1217,7 +1244,7 @@
       aggregatedProducts = Object.values(productTotals);
 
       groupedDetalleByOrder = Object.values(ordersMap).sort((a, b) =>
-        b.orderId.localeCompare(a.orderId, 'es', { numeric: true })
+        parseFechaCreacionTimestamp(b.fecha) - parseFechaCreacionTimestamp(a.fecha)
       );
 
       renderMetrics(pedidosCabecera);
@@ -1591,17 +1618,17 @@
 
         filteredOrdersDetalle.sort((a, b) => {
           switch (sortType) {
-            case 'id-asc':
-              return a.orderId.localeCompare(b.orderId, 'es', { numeric: true });
+            case 'fecha-asc':
+              return parseFechaCreacionTimestamp(a.fecha) - parseFechaCreacionTimestamp(b.fecha);
             case 'entrega-asc':
-              return parseFechaEntregaTimestamp(a.fechaEntrega) - parseFechaEntregaTimestamp(b.fechaEntrega) || b.orderId.localeCompare(a.orderId, 'es', { numeric: true });
+              return parseFechaEntregaTimestamp(a.fechaEntrega) - parseFechaEntregaTimestamp(b.fechaEntrega) || parseFechaCreacionTimestamp(b.fecha) - parseFechaCreacionTimestamp(a.fecha);
             case 'pending-desc':
               return b.pendientesUnidades - a.pendientesUnidades || b.totalUnidades - a.totalUnidades;
             case 'org-asc':
               return a.organizacion.localeCompare(b.organizacion, 'es', { sensitivity: 'base' });
-            case 'id-desc':
+            case 'fecha-desc':
             default:
-              return b.orderId.localeCompare(a.orderId, 'es', { numeric: true });
+              return parseFechaCreacionTimestamp(b.fecha) - parseFechaCreacionTimestamp(a.fecha);
           }
         });
 
@@ -1609,9 +1636,9 @@
         return;
       }
 
-      // Pestañas de categorías: productos, opcionales, bebidas, bolso
+      // Pestañas de categorías: productos, opcionales, bebidas, bolso (excluye BOLSA-BASE)
       let filteredProducts = aggregatedProducts
-        .filter(item => item.categoria === tabName)
+        .filter(item => item.categoria === tabName && !EXCLUDED_CATEGORY_IDS.has(String(item.idProducto).trim().toUpperCase()))
         .map(item => {
           const matchesProductName = !q || normalizeStr(item.nombre).includes(q) || normalizeStr(item.idProducto).includes(q);
 
