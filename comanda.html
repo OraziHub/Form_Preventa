@@ -986,6 +986,7 @@
     };
 
     const EXCLUDED_CATEGORY_IDS = new Set(["BOLSA-BASE"]);
+    const EXCLUDED_ORDER_DETAIL_IDS = new Set(["BOLSA-BASE", "BAG-08"]);
 
     let currentTab = 'productos';
     let rawPedidosCabecera = [];
@@ -1587,6 +1588,10 @@
             normalizeStr(order.fechaEntrega).includes(q);
 
           const matchingItems = order.items.filter(det => {
+            if (EXCLUDED_ORDER_DETAIL_IDS.has(String(det.idProducto).trim().toUpperCase())) {
+              return false;
+            }
+
             const matchesSearchItem =
               matchesOrderHeader ||
               normalizeStr(det.producto).includes(q) ||
