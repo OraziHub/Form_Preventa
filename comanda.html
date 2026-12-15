@@ -339,6 +339,44 @@
       font-weight: 600;
     }
 
+    /* Barra de progreso de unidades elaboradas */
+    .progress-wrap {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-width: 440px;
+    }
+
+    .progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--color-text-muted);
+    }
+
+    .progress-pct {
+      color: var(--color-primary);
+      font-weight: 800;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e4ebe6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary), #2d6a4f);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
     .pending-mini-badge {
       display: inline-flex;
       align-items: center;
@@ -1177,6 +1215,7 @@
 
         const isManual = rawOrderId === "S/N" || !rawOrderId.toUpperCase().startsWith("TB-");
         const isPendiente = estadoNorm === "Sin Hacer" || estadoNorm === "En proceso";
+        const isElaborada = estadoNorm === "Listo para Entregar";
         const categoria = getCategoryForProductId(idProd);
         const cab = cabeceraByOrderId[rawOrderId] || {};
         const fechaEntrega = item.fechaEntrega || cab.fechaEntrega || "";
@@ -1206,12 +1245,16 @@
               categoria,
               nombre: nombreProd,
               totalCantidad: 0,
+              cantidadElaborada: 0,
               cantidadPendiente: 0,
               pedidosDetalle: []
             };
           }
 
           productTotals[prodKey].totalCantidad += cantidad;
+          if (isElaborada) {
+            productTotals[prodKey].cantidadElaborada += cantidad;
+          }
           if (isPendiente) {
             productTotals[prodKey].cantidadPendiente += cantidad;
           }
@@ -1320,6 +1363,9 @@
       container.innerHTML = list.map((item) => {
         const isOpen = openProductKeys.has(item.key);
         const safeKeyAttr = encodeURIComponent(item.key);
+        const pctElaborado = item.totalCantidad > 0
+          ? Math.min(100, Math.round((item.cantidadElaborada / item.totalCantidad) * 100))
+          : 0;
 
         const rowsHtml = item.pedidosDetalle.map((det) => `
           <div class="breakdown-row">
@@ -1350,11 +1396,16 @@
                   ${item.idProducto ? `<span class="item-id-pill">${item.idProducto}</span>` : ''}
                 </div>
                 <div class="item-sub-meta">
-                  <span>${item.pedidosDetalle.length} pedido${item.pedidosDetalle.length > 1 ? 's' : ''} con</span>
-                  ${item.cantidadPendiente > 0
-                    ? `<span class="pending-mini-badge"><i data-lucide="clock" style="width:11px;height:11px;"></i> ${item.cantidadPendiente} unidades pendientes</span>`
-                    : `<span class="done-mini-badge"><i data-lucide="check" style="width:11px;height:11px;"></i> Todo listo</span>`
-                  }
+                  <span>${item.pedidosDetalle.length} pedido${item.pedidosDetalle.length > 1 ? 's' : ''} con <span style="font-weight: bolder;color:#2d6a4f;">${item.cantidadElaborada}</span> unidades elaboradas y <span style="font-weight:bolder;color:darksalmon;">${item.cantidadPendiente}</span> unidades pendientes</span>
+                </div>
+                <div class="progress-wrap">
+                  <div class="progress-header">
+                    <span>Progreso elaborado (${item.cantidadElaborada} / ${item.totalCantidad} un.)</span>
+                    <span class="progress-pct">${pctElaborado}%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width: ${pctElaborado}%;"></div>
+                  </div>
                 </div>
               </div>
 
@@ -1667,6 +1718,9 @@
           });
 
           const filteredQty = matchingRows.reduce((acc, r) => acc + r.cantidad, 0);
+          const filteredElaborated = matchingRows
+            .filter(r => r.estado === "Listo para Entregar")
+            .reduce((acc, r) => acc + r.cantidad, 0);
           const filteredPending = matchingRows
             .filter(r => r.estado === "Sin Hacer" || r.estado === "En proceso")
             .reduce((acc, r) => acc + r.cantidad, 0);
@@ -1674,6 +1728,7 @@
           return {
             ...item,
             totalCantidad: filteredQty,
+            cantidadElaborada: filteredElaborated,
             cantidadPendiente: filteredPending,
             pedidosDetalle: matchingRows
           };
