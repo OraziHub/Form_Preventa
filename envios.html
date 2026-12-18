@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comanda de Armado & Envíos — Turma Bag</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="icon" type="image/png" href="./favicon.png"/>
+
+  <style>
+    :root {
+      --color-primary: #059669;            /* Esmeralda success vivo */
+      --color-primary-hover: #047857;      /* Esmeralda profundo */
+      --color-primary-light: #ecfdf5;      /* Menta pastel luminoso */
+      --color-accent: #16a34a;             /* Verde vibrante */
+      --color-accent-light: #dcfce7;       /* Verde suave */
+      --color-bg-page: #f2fbf6;            /* Fondo verde-crema muy claro */
+      --color-card-bg: #ffffff;
+      --color-text-main: #0f291e;          /* Verde oscuro legible */
+      --color-text-muted: #476657;         /* Salvia grisáceo */
+      --color-border: #bbf7d0;             /* Borde verde suave */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-family);
+    }
+
+    body {
+      background-color: var(--color-bg-page);
+      color: var(--color-text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 80px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--color-primary-hover);
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      font-weight: 600;
+    }
+
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      color: var(--color-text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-refresh:hover {
+      background: var(--color-primary-light);
+      border-color: var(--color-primary);
+      color: var(--color-primary-hover);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .metric-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.06);
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .metric-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--color-primary);
+    }
+
+    .tabs-nav {
+      display: flex;
+      gap: 6px;
+      background: #d1fae5;
+      padding: 5px;
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--color-text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--color-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-pane.active {
+      display: flex;
+    }
+
+    .controls-bar {
+      display: flex;
+      gap: 2px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .search-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.05);
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .search-card input {
+      border: none;
+      outline: none;
+      width: 100%;
+      background: transparent;
+      font-size: 0.9rem;
+      color: var(--color-text-main);
+    }
+
+    .filter-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.05);
+      flex-shrink: 0;
+    }
+
+    .filter-card label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .filter-card select {
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-text-main);
+      cursor: pointer;
+    }
+
+    .date-group-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .date-group-banner {
+      background: var(--color-primary-light);
+      padding: 10px 14px;
+      display: block;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .date-group-banner.sin-fecha-banner {
+      background: #fefce8;
+      border-color: #fde047;
+    }
+
+    .date-group-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--color-primary-hover);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .date-group-banner.sin-fecha-banner .date-group-title {
+      color: #854d0e;
+    }
+
+    .date-group-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--color-text-muted);
+    }
+
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.06);
+      transition: border-color 0.2s ease;
+    }
+
+    .order-card.entregado-card {
+      border-color: #34d399;
+      background: #f0fdf4;
+    }
+
+    .order-card-header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+      flex-wrap: wrap;
+    }
+
+    .order-main-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .order-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .order-id-pill {
+      font-family: monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--color-primary-light);
+      color: #7d7d7d;
+    }
+
+    .order-org-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--color-text-main);
+    }
+
+    .inline-date-picker {
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #fde047;
+  background: #fef9c3;
+  color: var(--color-text-main);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+    .inline-date-picker:focus {
+      border-color: var(--color-primary);
+      background: #ffffff;
+    }
+
+  .shipping-grid {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  background: #f0fdf4;
+  border: 1px solid #dcfce7;
+  border-bottom: 1px dashed #86efac;
+  padding: 8px 10px 18px;
+}
+
+    .shipping-field {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .shipping-field-ped .shipping-value {
+      font-size: 1rem;
+      font-weight: 300;
+
+    }
+     .shipping-field-ped .shipping-label {
+   font-size: 0.85rem;
+  text-transform: none;
+  letter-spacing: 0.35px;
+  color: #000;
+  display: block;
+  margin: 10px 0 ;
+    }
+
+    .shipping-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: #52796f;
+    }
+
+    .shipping-value {
+      font-weight: 700;
+      color: var(--color-text-main);
+    }
+
+    .order-actions-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .badge-armado {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid transparent;
+    }
+
+    .badge-por-armar {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #fde047;
+    }
+
+    .badge-listo-enviar {
+      background: #d1fae5;
+      color: #065f46;
+      border-color: #6ee7b7;
+    }
+
+    .courier-select {
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+      background: #f0fdf4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--color-text-main);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .courier-select:focus {
+      border-color: var(--color-primary);
+    }
+
+    .entregado-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--color-border);
+      background: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--color-text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .entregado-check-label.checked {
+      background: #bbf7d0;
+      border-color: #22c55e;
+      color: #14532d;
+    }
+
+    .entregado-check-label input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    .chevron-icon {
+      transition: transform 0.2s ease;
+      color: var(--color-text-muted);
+    }
+
+    .order-card.open .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .order-items-wrap {
+      display: none;
+      padding: 10px;
+      border-top: 1px dashed #86efac;
+      background: #f6fdf9;
+    }
+
+    .order-card.open .order-items-wrap {
+      display: block;
+    }
+
+    .items-section-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--color-text-muted);
+      padding: 10px 0 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #ffffff;
+      border: 1px solid #dcfce7;
+      border-radius: var(--radius-sm);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .item-row-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .item-code {
+      font-family: monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--color-accent-light);
+      color: #166534;
+    }
+
+    .item-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--color-text-main);
+    }
+
+    .item-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .item-qty-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--color-primary-light);
+      color: var(--color-primary-hover);
+    }
+
+    .bolsa-status-select {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .bolsa-incluir {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #fde047;
+    }
+
+    .bolsa-incluido {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #4ade80;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--color-primary);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.28);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 90;
+    }
+
+    .toast-msg.show {
+      display: inline-flex;
+    }
+
+    .loading-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--color-text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+    }
+
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo-badge">
+          <i data-lucide="truck" style="width:22px;height:22px;"></i>
+        </div>
+        <div>
+          <h1 class="brand-title">Comanda de Envíos — Turma Bag</h1>
+          <div class="brand-sub">Armado de Bolsas, Reparto y Control de Entregas</div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-refresh" id="btnRefresh" onclick="loadEnviosData()">
+        Actualizar
+      </button>
+    </header>
+
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <span class="metric-label"><i data-lucide="eye" style="width:14px;height:14px;"></i> Pedidos en Vista</span>
+        <span class="metric-val" id="metricTotalPedidos">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label"><i data-lucide="layers" style="width:14px;height:14px;"></i> Pedidos Totales</span>
+        <span class="metric-val" id="metricPedidosTotalesPlanilla" style="color:#047857;">0</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label"><i data-lucide="boxes" style="width:14px;height:14px;"></i> Por Armar / Listos</span>
+        <span style="font-weight:800; font-size:1.1rem;">
+          <span id="metricPorArmar" style="color:#ca8a04; font-size:1.4rem;">0</span>
+          /
+          <span id="metricListosEnviar" style="color:var(--color-primary); font-size:1.4rem;">0</span>
+        </span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-label"><i data-lucide="check-circle-2" style="width:14px;height:14px;"></i> Entregados</span>
+        <span class="metric-val" id="metricEntregados" style="color:#16a34a;">0</span>
+      </div>
+    </section>
+
+    <nav class="tabs-nav">
+      <button type="button" class="tab-btn active" id="tabBtn-envios" onclick="switchEnviosTab('envios')">
+        <i data-lucide="calendar-days" style="width:15px;height:15px;"></i>
+        ENVIOS
+      </button>
+      <button type="button" class="tab-btn" id="tabBtn-pedidos" onclick="switchEnviosTab('pedidos')">
+        <i data-lucide="receipt-text" style="width:15px;height:15px;"></i>
+        HISTORIAL
+      </button>
+
+    </nav>
+
+    <div class="tab-pane active" id="pane-envios">
+      <div class="controls-bar">
+        <div class="filter-card">
+          <label for="selectFechaEnvio"><i data-lucide="calendar" style="width:14px;height:14px;"></i> Fecha:</label>
+          <select id="selectFechaEnvio" onchange="renderEnviosView()">
+            <option value="ALL">Todas las fechas</option>
+            <option value="16/12/2026">16/12/2026</option>
+            <option value="21/12/2026">21/12/2026</option>
+            <option value="29/12/2026">29/12/2026</option>
+            <option value="SIN_FECHA">Sin Fecha Asignada</option>
+          </select>
+        </div>
+
+        <div class="filter-card">
+          <label for="filterEstadoEnvio"><i data-lucide="package" style="width:14px;height:14px;"></i> Bolsa:</label>
+          <select id="filterEstadoEnvio" onchange="renderEnviosView()">
+            <option value="ALL">Todos</option>
+            <option value="Por Armar">Por Armar</option>
+            <option value="Listo para enviar">Lista para enviar</option>
+          </select>
+        </div>
+
+        <div class="filter-card">
+          <label for="filterEntregaCheck"><i data-lucide="check-circle" style="width:14px;height:14px;"></i> Pedidos:</label>
+          <select id="filterEntregaCheck" onchange="renderEnviosView()">
+            <option value="ALL">Todos</option>
+            <option value="PENDIENTES">No entregados</option>
+            <option value="ENTREGADOS">Entregados</option>
+          </select>
+        </div>
+
+        <div style="display: none;" class="search-card">
+          <i data-lucide="search" style="width:18px;height:18px;color:var(--color-text-muted);"></i>
+          <input type="text" id="searchEnvios" placeholder="Buscar por ID, organización, dirección, quien lleva o ítem..." oninput="renderEnviosView()">
+        </div>
+      </div>
+
+      <div id="enviosGroupedContainer" class="orders-list">
+        <div class="loading-state">
+          <i data-lucide="loader" style="width:28px;height:28px;animation:spin 1.5s linear infinite;"></i>
+          <span>Cargando comanda de envíos...</span>
+        </div>
+      </div>
+    </div>
+
+        <div class="tab-pane" id="pane-pedidos">
+      <div class="controls-bar">
+        <div class="filter-card">
+          <label for="filterEstadoPagoPedidos"><i data-lucide="credit-card" style="width:14px;height:14px;"></i> Pago:</label>
+          <select id="filterEstadoPagoPedidos" onchange="renderPedidosHistorialView()">
+            <option value="ALL">Todos</option>
+            <option value="Pagado">Pagado</option>
+            <option value="Pendiente">Pendiente</option>
+          </select>
+        </div>
+
+        <div class="search-card">
+          <i data-lucide="search" style="width:18px;height:18px;color:var(--color-text-muted);"></i>
+          <input type="text" id="searchPedidosHistorial" placeholder="Buscar por ID, organización, cliente, contenido o pago..." oninput="renderPedidosHistorialView()">
+        </div>
+      </div>
+
+      <div id="pedidosHistorialContainer" class="orders-list">
+        <div class="loading-state">
+          <i data-lucide="loader" style="width:28px;height:28px;animation:spin 1.5s linear infinite;"></i>
+          <span>Cargando historial de pedidos...</span>
+        </div>
+      </div>
+    </div>
+
+    
+  </div>
+
+  <div class="toast-msg" id="toastMsg">
+    <i data-lucide="check-circle-2" style="width:16px;height:16px;"></i>
+    <span id="toastText">Actualizado</span>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxFyHJILiMFflMc-mB3oKaR2gFO7OQwJC64YdjRBZ2GE8mrL8b7haf0wGVBtzu4QD9P/exec";
+
+    const FECHAS_ENVIO_PERMITIDAS = ["16/12/2026", "21/12/2026", "29/12/2026"];
+    const SIN_FECHA_LABEL = "Pedidos sin Fecha de Envio";
+    const ESTADOS_BOLSA = ["Incluir", "Incluido en la Bolsa"];
+    const ESTADOS_PEDIDO = ["Por Armar", "Listo para enviar"];
+    const QUIEN_LLEVA_OPCIONES = [
+      "Cami",
+      "Cari",
+      "Diego",
+      "Emilia",
+      "Emilio",
+      "Esteban",
+      "Julieta",
+      "Lucas",
+      "Magui",
+      "Sabri",
+      "Seba",
+      "Tobi"
+    ];
+
+    let pedidosEnvio = [];
+    let historialPedidosRaw = [];
+    let totalPedidosPlanilla = 0;
+    let openOrderIds = new Set();
+
+    function normalizeStr(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function formatARS(num) {
+      const n = Number(num) || 0;
+      return new Intl.NumberFormat('es-AR', {
+        style: 'currency',
+        currency: 'ARS',
+        maximumFractionDigits: 0
+      }).format(n);
+    }
+
+    function getEstadoPagoBadgeStyle(estadoPago) {
+      const clean = normalizeStr(estadoPago);
+      if (clean.includes("pagad") || clean.includes("aprob") || clean.includes("ok")) {
+        return "background:#dcfce7;color:#15803d;border:1px solid #4ade80;";
+      }
+      return "background:#fef9c3;color:#854d0e;border:1px solid #fde047;";
+    }
+
+    function parseEntregadoVal(raw) {
+      if (raw === true) return true;
+      if (raw === false || raw === null || raw === undefined) return false;
+      const clean = normalizeStr(raw);
+      return clean === "si" || clean === "true" || clean === "1" || clean === "entregado" || clean === "ok";
+    }
+
+    function formatDisplayDate(dd, mm, yyyy) {
+      return `${String(dd).padStart(2, '0')}/${String(mm).padStart(2, '0')}/${yyyy}`;
+    }
+
+    function normalizeFechaEnvioColW(raw) {
+      const clean = String(raw || "").trim();
+      if (!clean) return "";
+
+      const dmyMatch = clean.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (dmyMatch) {
+        return formatDisplayDate(dmyMatch[1], dmyMatch[2], dmyMatch[3]);
+      }
+
+      const ymdMatch = clean.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+      if (ymdMatch) {
+        return formatDisplayDate(ymdMatch[3], ymdMatch[2], ymdMatch[1]);
+      }
+
+      const d = new Date(clean);
+      if (!isNaN(d.getTime())) {
+        return formatDisplayDate(d.getDate(), d.getMonth() + 1, d.getFullYear());
+      }
+      return clean;
+    }
+
+    function dmyToIsoDate(dmy) {
+      const match = String(dmy || "").trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!match) return "";
+      return `${match[3]}-${match[2]}-${match[1]}`;
+    }
+
+    function isoDateToDmy(iso) {
+      const match = String(iso || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!match) return "";
+      return `${match[3]}/${match[2]}/${match[1]}`;
+    }
+
+    function addFechaToFilterSelect(fechaDmy) {
+      const clean = normalizeFechaEnvioColW(fechaDmy);
+      if (!clean || clean === SIN_FECHA_LABEL) return;
+
+      if (!FECHAS_ENVIO_PERMITIDAS.includes(clean)) {
+        FECHAS_ENVIO_PERMITIDAS.push(clean);
+      }
+
+      const select = document.getElementById('selectFechaEnvio');
+      if (!select) return;
+
+      const exists = Array.from(select.options).some(opt => opt.value === clean);
+      if (!exists) {
+        const option = document.createElement('option');
+        option.value = clean;
+        option.textContent = clean;
+        const sinFechaOpt = select.querySelector('option[value="SIN_FECHA"]');
+        if (sinFechaOpt) {
+          select.insertBefore(option, sinFechaOpt);
+        } else {
+          select.appendChild(option);
+        }
+      }
+    }
+
+    function normalizeBolsaEstado(raw) {
+      const s = normalizeStr(raw);
+      if (s === "incluido en la bolsa" || s === "incluido" || s === "listo para entregar") {
+        return "Incluido en la Bolsa";
+      }
+      return "Incluir";
+    }
+
+    function normalizePedidoEstado(raw, items = []) {
+      if (items.length > 0) {
+        const allIncluded = items.every(it => it.estadoBolsa === "Incluido en la Bolsa");
+        return allIncluded ? "Listo para enviar" : "Por Armar";
+      }
+      const s = normalizeStr(raw);
+      if (s === "listo para enviar" || s === "armado") return "Listo para enviar";
+      return "Por Armar";
+    }
+
+    function parseFechaTimestamp(str) {
+      if (str === SIN_FECHA_LABEL) return Number.MAX_SAFE_INTEGER;
+      const idx = FECHAS_ENVIO_PERMITIDAS.indexOf(str);
+      if (idx !== -1) return idx;
+      const clean = String(str || "").trim();
+      const parts = clean.split(/[\/\-]/);
+      if (parts.length === 3) {
+        return new Date(Number(parts[2]), Number(parts[1]) - 1, Number(parts[0])).getTime() || (Number.MAX_SAFE_INTEGER - 1);
+      }
+      return Number.MAX_SAFE_INTEGER - 1;
+    }
+
+    function showToast(text, isError = false) {
+      const toast = document.getElementById('toastMsg');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = text;
+      toast.style.backgroundColor = isError ? '#dc2626' : 'var(--color-primary)';
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    window.switchEnviosTab = function(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      const btn = document.getElementById(`tabBtn-${tabName}`);
+      const pane = document.getElementById(`pane-${tabName}`);
+      if (btn) btn.classList.add('active');
+      if (pane) pane.classList.add('active');
+    };
+
+    async function loadEnviosData() {
+      const btn = document.getElementById('btnRefresh');
+      const icon = document.getElementById('refreshIcon');
+      btn.disabled = true;
+      if (icon) icon.style.animation = 'spin 1s linear infinite';
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL);
+        const data = await res.json();
+
+        if (data && data.status === "success") {
+          buildEnviosOrders(data.pedidos || [], data.detallePedidos || []);
+          hydrateHistorialPedidos(data.pedidos || []);
+        } else {
+          showError("No se pudieron leer los datos de envío desde la planilla.");
+        }
+      } catch (err) {
+        console.error(err);
+        showError("Error de conexión al cargar los envíos.");
+      } finally {
+        btn.disabled = false;
+        if (icon) icon.style.animation = 'none';
+      }
+    }
+
+    function hydrateHistorialPedidos(cabeceras) {
+      historialPedidosRaw = Array.isArray(cabeceras)
+        ? cabeceras.map((cab, idx) => {
+            const detalleContenido = String(
+              cab.detalleContenido ?? cab.detalle_contenido_bag ?? cab.Detalle_Contenido_Bag ?? ""
+            ).trim();
+            const detalleOpcionales = String(
+              cab.detalleOpcionales ?? cab.detalle_opcionales ?? cab.Detalle_Opcionales ?? ""
+            ).trim();
+            const estadoPago = String(
+              cab.estadoPago ?? cab.estado_pago ?? cab.Estado_Pago ?? "Pendiente"
+            ).trim() || "Pendiente";
+
+            const descripcionCompleta = [
+              detalleContenido,
+              detalleOpcionales && detalleOpcionales.toLowerCase() !== "sin opcionales"
+                ? `Opcionales: ${detalleOpcionales}`
+                : ""
+            ]
+              .filter(Boolean)
+              .join(" · ");
+
+            return {
+              orderId: String(cab.orderId || "").trim() || `PED-${idx + 1}`,
+              fecha: String(cab.fecha || "").trim(),
+              organizacion: String(cab.organizacion || "").trim() || "Sin organización",
+              nombreApellido: String(cab.nombreApellido || "").trim() || "Anónimo",
+              telefono: String(cab.telefono || "").trim(),
+              email: String(cab.email || "").trim(),
+              formaPago: String(cab.formaPago || "").trim(),
+              cantBolsas: Number(cab.cantBolsas) || 1,
+              totalAbonar: Number(cab.totalAbonar) || 0,
+              descuentoAplicado: Number(cab.descuentoAplicado) || 0,
+              fechaEntrega: String(cab.fechaEntrega || "").trim(),
+              fechaEnvio: normalizeFechaEnvioColW(cab.fechaEnvio ?? cab.colW ?? ""),
+              solicitadoA: String(cab.solicitadoA || "").trim(),
+              observaciones: String(cab.observaciones || "").trim(),
+              comprobanteUrl: String(cab.comprobanteUrl || "").trim(),
+              detalleContenido,
+              detalleOpcionales,
+              descripcionCompleta: descripcionCompleta || "Sin detalle registrado",
+              estadoPago
+            };
+          })
+        : [];
+
+      renderPedidosHistorialView();
+    }
+
+    function renderPedidosHistorialView() {
+      const container = document.getElementById('pedidosHistorialContainer');
+      if (!container) return;
+
+      const estadoFilter = document.getElementById('filterEstadoPagoPedidos')?.value || "ALL";
+      const q = normalizeStr(document.getElementById('searchPedidosHistorial')?.value || "");
+
+      const filtered = historialPedidosRaw.filter(ped => {
+        const isPagado = normalizeStr(ped.estadoPago).includes("pagad") || normalizeStr(ped.estadoPago).includes("aprob");
+        if (estadoFilter === "Pagado" && !isPagado) return false;
+        if (estadoFilter === "Pendiente" && isPagado) return false;
+
+        if (!q) return true;
+        return (
+          normalizeStr(ped.orderId).includes(q) ||
+          normalizeStr(ped.organizacion).includes(q) ||
+          normalizeStr(ped.nombreApellido).includes(q) ||
+          normalizeStr(ped.descripcionCompleta).includes(q) ||
+          normalizeStr(ped.estadoPago).includes(q) ||
+          normalizeStr(ped.formaPago).includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="loading-state">
+            <i data-lucide="inbox" style="width:30px;height:30px;"></i>
+            <span>No hay pedidos que coincidan con el filtro seleccionado.</span>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = filtered.map(ped => {
+        const comprobanteLinks = ped.comprobanteUrl
+          ? ped.comprobanteUrl
+              .split(',')
+              .map(u => u.trim())
+              .filter(Boolean)
+              .map((url, i) => `<a href="${escapeAttr(url)}" target="_blank" rel="noopener" style="color:var(--color-primary-hover);font-weight:700;text-decoration:underline;">Comprobante ${i + 1}</a>`)
+              .join(' · ')
+          : 'Sin comprobante';
+
+        return `
+          <div class="order-card">
+            <div class="order-card-header" style="cursor:default;">
+              <div class="order-main-info">
+                <div class="order-title-row">
+                  <span class="order-id-pill">${ped.orderId}</span>
+                  <span class="order-org-name">${ped.organizacion}</span>
+                  <span class="badge-armado" style="${getEstadoPagoBadgeStyle(ped.estadoPago)}">${ped.estadoPago}</span>
+                  <span class="item-qty-pill">${ped.cantBolsas} bolsa${ped.cantBolsas === 1 ? '' : 's'} · ${formatARS(ped.totalAbonar)}</span>
+                </div>
+
+                <div class="shipping-grid-pedido">
+                  <div class="shipping-field" style="display:none;">
+                    <span class="shipping-label">Cliente</span>
+                    <span class="shipping-value">${ped.nombreApellido}</span>
+                  </div>
+                  <div class="shipping-field" style="display:none;">
+                    <span class="shipping-label">Contacto</span>
+                    <span class="shipping-value">${[ped.telefono, ped.email].filter(Boolean).join(' · ') || '—'}</span>
+                  </div>
+                  <div class="shipping-field" style="display:none;">
+                    <span class="shipping-label">Fecha / Pago</span>
+                    <span class="shipping-value">${ped.fecha || '—'} · ${ped.formaPago || '—'}</span>
+                  </div>
+                  <div class="shipping-field-ped">
+                    <span class="shipping-label">Entrega / Envío</span>
+                    <span class="shipping-value">${ped.fechaEnvio || ped.fechaEntrega || 'Sin fecha'}</span>
+                  </div>
+                  <div class="shipping-field-ped" style="grid-column: 1 / -1;">
+                    <span class="shipping-label">Detalle Contenido Bag + Opcionales</span>
+                    <span class="shipping-value">${ped.descripcionCompleta}</span>
+                  </div>
+                  <div class="shipping-field-ped">
+                    <span class="shipping-label">Solicitado a / Obs.</span>
+                    <span class="shipping-value">${[ped.solicitadoA, ped.observaciones].filter(Boolean).join(' · ') || '—'}</span>
+                  </div>
+                  <div class="shipping-field-ped">
+                    <span class="shipping-label">Comprobante</span>
+                    <span class="shipping-value">${comprobanteLinks}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function buildEnviosOrders(cabeceras, detalles) {
+      const ordersMap = {};
+      totalPedidosPlanilla = Array.isArray(cabeceras) ? cabeceras.length : 0;
+
+      cabeceras.forEach((cab, idx) => {
+        const orderId = String(cab.orderId || "").trim() || `PED-${idx + 1}`;
+        const rawColW = cab.fechaEnvio ?? cab.colW ?? cab.w ?? "";
+        const fechaNormalizada = normalizeFechaEnvioColW(rawColW);
+        if (fechaNormalizada) addFechaToFilterSelect(fechaNormalizada);
+        const fechaEnvio = fechaNormalizada || SIN_FECHA_LABEL;
+
+        const rawColQ = cab.fechaOriginal ?? cab.fechaEntrega ?? cab.colQ ?? cab.q ?? "";
+        const fechaOriginal = normalizeFechaEnvioColW(rawColQ) || String(rawColQ || "").trim() || "—";
+
+
+        const rawColZ = cab.quienLleva ?? cab.colZ ?? cab.z ?? cab.quienEntrega ?? "";
+        const quienLleva = String(rawColZ || "").trim();
+
+        const rawColAA = cab.entregado !== undefined ? cab.entregado : cab.colAA;
+        const entregado = parseEntregadoVal(rawColAA);
+
+        const direccion = String(cab.direccion || cab.domicilio || cab.lugarEntrega || "").trim() || "A coordinar";
+
+        ordersMap[orderId] = {
+          orderId,
+          organizacion: String(cab.organizacion || "").trim() || "Sin organización",
+          nombreApellido: String(cab.nombreApellido || "").trim() || "Anónimo",
+          telefono: String(cab.telefono || "").trim(),
+          fechaEnvio,
+          fechaOriginal,
+          direccion,
+          quienLleva,
+          entregado,
+          estadoEnvioRaw: cab.estadoEnvio || cab.estado || "Por Armar",
+          estadoEnvio: "Por Armar",
+          items: []
+        };
+      });
+
+      if (!totalPedidosPlanilla) {
+        totalPedidosPlanilla = Object.keys(ordersMap).length;
+      }
+
+      detalles.forEach((det, idx) => {
+        const orderId = String(det.orderId || "").trim() || "S/N";
+        const idProducto = String(det.idProducto || "").trim();
+        const producto = String(det.producto || "").trim();
+        if (!producto) return;
+
+        // Excluir el ID BOLSA-BASE del listado de ítems visibles
+        if (normalizeStr(idProducto) === "bolsa-base") return;
+
+        if (!ordersMap[orderId]) {
+          const rawColW = det.fechaEnvio ?? det.colW ?? "";
+          const fechaNormalizada = normalizeFechaEnvioColW(rawColW);
+          if (fechaNormalizada) addFechaToFilterSelect(fechaNormalizada);
+          ordersMap[orderId] = {
+            orderId,
+            organizacion: String(det.organizacion || "").trim() || "Sin organización",
+            nombreApellido: String(det.nombreApellido || "").trim() || "Anónimo",
+            telefono: "",
+            fechaEnvio: fechaNormalizada || SIN_FECHA_LABEL,
+            direccion: String(det.direccion || "").trim() || "A coordinar",
+            quienLleva: String(det.quienLleva ?? det.colZ ?? "").trim(),
+            entregado: false,
+            estadoEnvioRaw: "Por Armar",
+            estadoEnvio: "Por Armar",
+            items: []
+          };
+        }
+
+        const rawColO = det.estadoBolsa ?? det.colO ?? det.estado;
+        ordersMap[orderId].items.push({
+          rowIndex: det.rowIndex || idx + 1,
+          idProducto,
+          producto,
+          cantidad: Number(det.cantidad) || 0,
+          estadoBolsa: normalizeBolsaEstado(rawColO)
+        });
+      });
+
+      pedidosEnvio = Object.values(ordersMap).map(ord => {
+        ord.estadoEnvio = normalizePedidoEstado(ord.estadoEnvioRaw, ord.items);
+        return ord;
+      });
+
+      renderEnviosView();
+    }
+
+    function renderEnviosView() {
+      const selectedFecha = document.getElementById('selectFechaEnvio').value;
+      const estadoEnvioFilter = document.getElementById('filterEstadoEnvio').value;
+      const entregaFilter = document.getElementById('filterEntregaCheck').value;
+      const q = normalizeStr(document.getElementById('searchEnvios').value);
+
+      const filtered = pedidosEnvio.filter(ord => {
+        if (selectedFecha === "SIN_FECHA" && ord.fechaEnvio !== SIN_FECHA_LABEL) return false;
+        if (selectedFecha !== "ALL" && selectedFecha !== "SIN_FECHA" && ord.fechaEnvio !== selectedFecha) return false;
+        if (estadoEnvioFilter !== "ALL" && ord.estadoEnvio !== estadoEnvioFilter) return false;
+        if (entregaFilter === "ENTREGADOS" && !ord.entregado) return false;
+        if (entregaFilter === "PENDIENTES" && ord.entregado) return false;
+
+        if (!q) return true;
+        const matchOrder =
+          normalizeStr(ord.orderId).includes(q) ||
+          normalizeStr(ord.organizacion).includes(q) ||
+          normalizeStr(ord.nombreApellido).includes(q) ||
+          normalizeStr(ord.direccion).includes(q) ||
+          normalizeStr(ord.quienLleva).includes(q) ||
+          normalizeStr(ord.fechaEnvio).includes(q);
+
+        const matchItem = ord.items.some(it =>
+          normalizeStr(it.producto).includes(q) || normalizeStr(it.idProducto).includes(q)
+        );
+
+        return matchOrder || matchItem;
+      });
+
+      const porArmarCount = filtered.filter(o => o.estadoEnvio === "Por Armar").length;
+      const listosEnviarCount = filtered.filter(o => o.estadoEnvio === "Listo para enviar").length;
+      const entregadosCount = filtered.filter(o => o.entregado).length;
+
+      document.getElementById('metricTotalPedidos').textContent = filtered.length;
+      document.getElementById('metricPedidosTotalesPlanilla').textContent = totalPedidosPlanilla;
+      document.getElementById('metricPorArmar').textContent = porArmarCount;
+      document.getElementById('metricListosEnviar').textContent = listosEnviarCount;
+      document.getElementById('metricEntregados').textContent = entregadosCount;
+
+      const container = document.getElementById('enviosGroupedContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="loading-state">
+            <i data-lucide="package-x" style="width:32px;height:32px;"></i>
+            <span>No hay pedidos de envío que coincidan con los filtros seleccionados.</span>
+          </div>`;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      const groupsMap = {};
+      filtered.forEach(ord => {
+        const key = ord.fechaEnvio || SIN_FECHA_LABEL;
+        if (!groupsMap[key]) groupsMap[key] = [];
+        groupsMap[key].push(ord);
+      });
+
+      const sortedDates = Object.keys(groupsMap).sort((a, b) => parseFechaTimestamp(a) - parseFechaTimestamp(b));
+
+      container.innerHTML = sortedDates.map(fechaKey => {
+        const groupOrders = groupsMap[fechaKey];
+        const isSinFecha = fechaKey === SIN_FECHA_LABEL;
+        const groupListos = groupOrders.filter(o => o.estadoEnvio === "Listo para enviar").length;
+        const groupEntregados = groupOrders.filter(o => o.entregado).length;
+
+        const cardsHtml = groupOrders.map(ord => {
+          const isOpen = openOrderIds.has(ord.orderId);
+          const safeIdAttr = encodeURIComponent(ord.orderId);
+          const incluidosCount = ord.items.filter(i => i.estadoBolsa === "Incluido en la Bolsa").length;
+          const esListo = ord.estadoEnvio === "Listo para enviar";
+
+          const assignOptions = [
+            `<option value="" ${!ord.quienLleva ? 'selected' : ''}>Para asignar...</option>`,
+            ...QUIEN_LLEVA_OPCIONES.map(nombre =>
+              `<option value="${escapeAttr(nombre)}" ${ord.quienLleva === nombre ? 'selected' : ''}>${nombre}</option>`
+            )
+          ];
+
+          if (ord.quienLleva && !QUIEN_LLEVA_OPCIONES.includes(ord.quienLleva)) {
+            assignOptions.push(`<option value="${escapeAttr(ord.quienLleva)}" selected>${ord.quienLleva}</option>`);
+          }
+
+          const itemsHtml = ord.items.map(it => {
+            const bolsaClass = it.estadoBolsa === "Incluido en la Bolsa"
+              ? "bolsa-incluido"
+              : "bolsa-incluir";
+
+            return `
+              <div class="item-row">
+                <div class="item-row-left">
+                  ${it.idProducto ? `<span class="item-code">${it.idProducto}</span>` : ''}
+                  <span class="item-title">${it.producto}</span>
+                </div>
+                <div class="item-row-right">
+                  <span class="item-qty-pill">${it.cantidad} un.</span>
+                  <select
+                    class="bolsa-status-select ${bolsaClass}"
+                    aria-label="Estado del ítem en la bolsa (Columna O)"
+                    onchange="cambiarEstadoBolsaItem('${escapeAttr(ord.orderId)}', ${it.rowIndex}, '${escapeAttr(it.idProducto)}', '${escapeAttr(it.producto)}', this.value)"
+                  >
+                    ${ESTADOS_BOLSA.map(st => `<option value="${st}" ${it.estadoBolsa === st ? 'selected' : ''}>${st}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          const headerMainHtml = isSinFecha
+            ? `
+              <div class="order-title-row">
+                <span class="order-id-pill">${ord.orderId}</span>
+                <span class="order-org-name">${ord.nombreApellido}</span>
+                <small>${ord.nombreApellido}</small>
+                <span class="order-org-ship">
+                  <label style="padding: 5px 11px;border-radius: 999px;font-size: 0.75rem;font-weight: 800;">Asignar Fecha: </label>
+                <input
+                  type="date"
+                  class="inline-date-picker"
+                  aria-label="Asignar fecha de envio a ${escapeAttr(ord.organizacion)}"
+                  value="${dmyToIsoDate(ord.fechaEnvio)}"
+                  onclick="event.stopPropagation()"
+                  onchange="asignarFechaEnvio('${escapeAttr(ord.orderId)}', this.value)"
+                >
+                </span>
+                <span class="badge-armado ${esListo ? 'badge-listo-enviar' : 'badge-por-armar'}">
+                  <i data-lucide="${esListo ? 'check-circle-2' : 'clock'}" style="width:12px;height:12px;"></i>
+                  ${ord.estadoEnvio}
+                </span>
+              </div>
+            `
+            : `
+              <div class="order-title-row">
+                <span class="order-id-pill">${ord.orderId}</span>
+                <span class="order-org-name">${ord.organizacion}</span>
+                <small>${ord.nombreApellido}</small>
+                <span class="badge-armado ${esListo ? 'badge-listo-enviar' : 'badge-por-armar'}">
+                  <i data-lucide="${esListo ? 'check-circle-2' : 'clock'}" style="width:12px;height:12px;"></i>
+                  ${ord.estadoEnvio}
+                </span>
+              </div>
+
+              
+            `;
+
+          const actionsBarHtml = isSinFecha
+            ? `
+              <i data-lucide="chevron-down" class="chevron-icon" style="width:18px;height:18px;"></i>
+            `
+            : `
+              <select
+                class="courier-select"
+                aria-label="Para asignar quien lleva (Columna Z)"
+                onchange="cambiarQuienLleva('${escapeAttr(ord.orderId)}', this.value)"
+              >
+                ${assignOptions.join('')}
+              </select>
+
+              <label class="entregado-check-label ${ord.entregado ? 'checked' : ''}">
+                <input
+                  type="checkbox"
+                  ${ord.entregado ? 'checked' : ''}
+                  onchange="cambiarEntregado('${escapeAttr(ord.orderId)}', this.checked)"
+                >
+                Entregado
+              </label>
+            `;
+
+          return `
+            <div class="order-card ${isOpen ? 'open' : ''} ${ord.entregado ? 'entregado-card' : ''}" data-order-id="${safeIdAttr}">
+              <div class="order-card-header" onclick="toggleOrderCardEnvio('${safeIdAttr}')">
+                <div class="order-main-info">
+                  ${headerMainHtml}
+                </div>
+
+                <div class="order-actions-bar" onclick="event.stopPropagation()">
+                  ${actionsBarHtml}
+                </div>
+
+
+                <i data-lucide="chevron-down" class="chevron-icon" style="width:18px;height:18px;"></i>
+
+              </div>
+
+              <div class="order-items-wrap">
+
+              <div class="shipping-grid">
+                <div class="shipping-field">
+                  <span class="shipping-label">Fecha de Envio</span>
+                  <span class="shipping-value">${ord.fechaEnvio}</span>
+                </div>
+                <div class="shipping-field">
+                  <span class="shipping-label">Fecha Original</span>
+                  <span class="shipping-value">${ord.fechaOriginal || '—'}</span>
+                </div>
+
+                <div class="shipping-field">
+                  <span class="shipping-label">Dirección</span>
+                  <span class="shipping-value">${ord.direccion}</span>
+                </div>
+                <div class="shipping-field">
+                  <span class="shipping-label">Quien lleva</span>
+                  <span class="shipping-value">${ord.quienLleva || 'Para asignar'}</span>
+                </div>
+                <div class="shipping-field">
+                  <span class="shipping-label">Entregado</span>
+                  <span class="shipping-value">${ord.entregado ? 'SI' : '—'}</span>
+                </div>
+              </div>
+
+                <div class="items-section-title">
+                  <span>Productos del pedido (${incluidosCount}/${ord.items.length} incluidos en bolsa · Col. O)</span>
+                </div>
+                <div class="items-list">
+                  ${itemsHtml || `<div style="font-size:0.82rem;color:var(--color-text-muted);">Sin ítems detallados (BOLSA-BASE excluido).</div>`}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="date-group-section">
+            <div class="date-group-banner ${isSinFecha ? 'sin-fecha-banner' : ''}">
+              <div class="date-group-title">
+                <i data-lucide="${isSinFecha ? 'calendar-off' : 'calendar-check'}" style="width:16px;height:16px;"></i>
+                ${isSinFecha ? SIN_FECHA_LABEL : `Fecha de Envio: ${fechaKey}`}
+              </div>
+              <div class="date-group-meta">
+                ${groupOrders.length} pedido${groupOrders.length > 1 ? 's' : ''} · ${groupEntregados} entregado${groupEntregados === 1 ? '' : 's'}
+              </div>
+            </div>
+            <div class="orders-list">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.asignarFechaEnvio = async function(orderId, isoDateValue) {
+      const fechaDmy = isoDateToDmy(isoDateValue);
+      if (!fechaDmy) return;
+
+      const ord = pedidosEnvio.find(o => o.orderId === orderId);
+      if (!ord) return;
+
+      ord.fechaEnvio = fechaDmy;
+      addFechaToFilterSelect(fechaDmy);
+      renderEnviosView();
+      showToast(`Fecha ${fechaDmy} asignada y añadida a los filtros`);
+
+      syncEnvioToSheet({
+        action: 'updateEnvioCabecera',
+        sheet: 'Pedidos',
+        orderId,
+        fechaEnvio: fechaDmy,
+        colW: fechaDmy
+      });
+    };
+
+    window.toggleOrderCardEnvio = function(encodedId) {
+      const id = decodeURIComponent(encodedId);
+      if (openOrderIds.has(id)) openOrderIds.delete(id);
+      else openOrderIds.add(id);
+
+      const card = document.querySelector(`.order-card[data-order-id="${encodedId}"]`);
+      if (card) card.classList.toggle('open');
+    };
+
+    window.cambiarEstadoBolsaItem = async function(orderId, rowIndex, idProducto, producto, nuevoEstadoBolsa) {
+      const ord = pedidosEnvio.find(o => o.orderId === orderId);
+      if (!ord) return;
+
+      const targetItem = ord.items.find(i =>
+        (rowIndex && i.rowIndex === rowIndex) ||
+        (idProducto && i.idProducto === idProducto && i.producto === producto) ||
+        i.producto === producto
+      );
+      if (!targetItem) return;
+
+      targetItem.estadoBolsa = nuevoEstadoBolsa;
+      ord.estadoEnvio = normalizePedidoEstado(ord.estadoEnvio, ord.items);
+
+      renderEnviosView();
+      showToast(`Col. O (${targetItem.producto}): ${nuevoEstadoBolsa} · ${ord.estadoEnvio}`);
+
+      syncEnvioToSheet({
+        action: 'updateEnvioItemBolsa',
+        sheet: 'Detalle Pedidos',
+        targetColumn: 'O',
+        colIndex: 15,
+        orderId,
+        rowIndex: targetItem.rowIndex,
+        idProducto: targetItem.idProducto,
+        producto: targetItem.producto,
+        estadoBolsa: nuevoEstadoBolsa,
+        nuevoEstado: nuevoEstadoBolsa,
+        estadoPedido: ord.estadoEnvio
+      });
+    };
+
+    window.cambiarQuienLleva = async function(orderId, nuevoQuienLleva) {
+      const ord = pedidosEnvio.find(o => o.orderId === orderId);
+      if (!ord) return;
+
+      ord.quienLleva = nuevoQuienLleva;
+      renderEnviosView();
+      showToast(nuevoQuienLleva ? `Columna Z ("Quien lleva"): ${nuevoQuienLleva}` : `Columna Z ("Quien lleva") limpiada`);
+
+      syncEnvioToSheet({
+        action: 'updateEnvioCabecera',
+        sheet: 'Pedidos',
+        orderId,
+        quienLleva: nuevoQuienLleva,
+        colZ: nuevoQuienLleva,
+        entregado: ord.entregado,
+        colAA: ord.entregado ? 'SI' : ''
+      });
+    };
+
+    window.cambiarEntregado = async function(orderId, isEntregado) {
+      const ord = pedidosEnvio.find(o => o.orderId === orderId);
+      if (!ord) return;
+
+      ord.entregado = Boolean(isEntregado);
+      renderEnviosView();
+      showToast(ord.entregado ? `Columna AA ("Entregado"): SI` : `Columna AA ("Entregado") desmarcada`);
+
+      syncEnvioToSheet({
+        action: 'updateEnvioCabecera',
+        sheet: 'Pedidos',
+        orderId,
+        quienLleva: ord.quienLleva,
+        colZ: ord.quienLleva,
+        entregado: ord.entregado,
+        colAA: ord.entregado ? 'SI' : ''
+      });
+    };
+
+    async function syncEnvioToSheet(payload) {
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.error(err);
+        showToast("Aviso: no se pudo sincronizar con la planilla.", true);
+      }
+    }
+
+    function showError(msg) {
+      document.getElementById('enviosGroupedContainer').innerHTML = `
+        <div class="loading-state" style="color:#dc2626;">
+          <i data-lucide="alert-circle" style="width:32px;height:32px;"></i>
+          <span>${msg}</span>
+        </div>`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    loadEnviosData();
+    
+  </script>
+</body>
+</html>
