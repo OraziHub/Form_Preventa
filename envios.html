@@ -377,7 +377,7 @@
     }
 
   .shipping-grid {
-  display: flex;
+  display: block;
   justify-content: space-between;
   font-size: 0.8rem;
   color: var(--color-text-muted);
@@ -428,7 +428,7 @@
     }
 
     .badge-armado {
-      padding: 5px 11px;
+      padding: 5px;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 800;
@@ -572,7 +572,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-left: auto;
+      margin-left: none;
     }
 
     .item-qty-pill {
@@ -656,7 +656,7 @@
         </div>
       </div>
 
-      <button type="button" class="btn-refresh" id="btnRefresh" onclick="loadEnviosData()">
+      <button style="display: none;" type="button" class="btn-refresh" id="btnRefresh" onclick="loadEnviosData()">
         Actualizar
       </button>
     </header>
@@ -699,29 +699,29 @@
     <div class="tab-pane active" id="pane-envios">
       <div class="controls-bar">
         <div class="filter-card">
-          <label for="selectFechaEnvio"><i data-lucide="calendar" style="width:14px;height:14px;"></i> Fecha:</label>
+          <label for="selectFechaEnvio"><i data-lucide="calendar" style="width:14px;height:14px;"></i></label>
           <select id="selectFechaEnvio" onchange="renderEnviosView()">
-            <option value="ALL">Todas las fechas</option>
+            <option value="ALL">Todas las Fechas </option>
             <option value="16/12/2026">16/12/2026</option>
             <option value="21/12/2026">21/12/2026</option>
             <option value="29/12/2026">29/12/2026</option>
-            <option value="SIN_FECHA">Sin Fecha Asignada</option>
+            <option value="SIN_FECHA">Sin Fecha</option>
           </select>
         </div>
 
         <div class="filter-card">
-          <label for="filterEstadoEnvio"><i data-lucide="package" style="width:14px;height:14px;"></i> Bolsa:</label>
+          <label for="filterEstadoEnvio"><i data-lucide="package" style="width:14px;height:14px;"></i></label>
           <select id="filterEstadoEnvio" onchange="renderEnviosView()">
-            <option value="ALL">Todos</option>
+            <option value="ALL">Todas las Bolsas</option>
             <option value="Por Armar">Por Armar</option>
-            <option value="Listo para enviar">Lista para enviar</option>
+            <option value="Listo para enviar">Listas</option>
           </select>
         </div>
 
         <div class="filter-card">
-          <label for="filterEntregaCheck"><i data-lucide="check-circle" style="width:14px;height:14px;"></i> Pedidos:</label>
+          <label for="filterEntregaCheck"><i data-lucide="check-circle" style="width:14px;height:14px;"></i></label>
           <select id="filterEntregaCheck" onchange="renderEnviosView()">
-            <option value="ALL">Todos</option>
+            <option value="ALL">Todos los Pedidos</option>
             <option value="PENDIENTES">No entregados</option>
             <option value="ENTREGADOS">Entregados</option>
           </select>
@@ -1179,7 +1179,7 @@
             nombreApellido: String(det.nombreApellido || "").trim() || "Anónimo",
             telefono: "",
             fechaEnvio: fechaNormalizada || SIN_FECHA_LABEL,
-            direccion: String(det.direccion || "").trim() || "A coordinar",
+            direccion: String(det.direccion || "").trim() || "-",
             quienLleva: String(det.quienLleva ?? det.colZ ?? "").trim(),
             entregado: false,
             estadoEnvioRaw: "Por Armar",
@@ -1296,7 +1296,6 @@
             return `
               <div class="item-row">
                 <div class="item-row-left">
-                  ${it.idProducto ? `<span class="item-code">${it.idProducto}</span>` : ''}
                   <span class="item-title">${it.producto}</span>
                 </div>
                 <div class="item-row-right">
@@ -1316,9 +1315,8 @@
           const headerMainHtml = isSinFecha
             ? `
               <div class="order-title-row">
-                <span class="order-id-pill">${ord.orderId}</span>
                 <span class="order-org-name">${ord.nombreApellido}</span>
-                <small>${ord.nombreApellido}</small>
+                <small>${ord.nombreApellido} · ${ord.orderId}</small>
                 <span class="order-org-ship">
                   <label style="padding: 5px 11px;border-radius: 999px;font-size: 0.75rem;font-weight: 800;">Asignar Fecha: </label>
                 <input
@@ -1330,21 +1328,17 @@
                   onchange="asignarFechaEnvio('${escapeAttr(ord.orderId)}', this.value)"
                 >
                 </span>
-                <span class="badge-armado ${esListo ? 'badge-listo-enviar' : 'badge-por-armar'}">
-                  <i data-lucide="${esListo ? 'check-circle-2' : 'clock'}" style="width:12px;height:12px;"></i>
-                  ${ord.estadoEnvio}
-                </span>
+
               </div>
             `
             : `
               <div class="order-title-row">
-                <span class="order-id-pill">${ord.orderId}</span>
-                <span class="order-org-name">${ord.organizacion}</span>
-                <small>${ord.nombreApellido}</small>
-                <span class="badge-armado ${esListo ? 'badge-listo-enviar' : 'badge-por-armar'}">
+               <span class="badge-armado ${esListo ? 'badge-listo-enviar' : 'badge-por-armar'}">
                   <i data-lucide="${esListo ? 'check-circle-2' : 'clock'}" style="width:12px;height:12px;"></i>
-                  ${ord.estadoEnvio}
+                  <span style="display:none">${ord.estadoEnvio}</span>
                 </span>
+                <span class="order-org-name">${ord.organizacion}</span>
+                <small> · ${ord.nombreApellido} · ${ord.orderId}</small>
               </div>
 
               
@@ -1352,7 +1346,6 @@
 
           const actionsBarHtml = isSinFecha
             ? `
-              <i data-lucide="chevron-down" class="chevron-icon" style="width:18px;height:18px;"></i>
             `
             : `
               <select
@@ -1393,20 +1386,25 @@
 
               <div class="shipping-grid">
                 <div class="shipping-field">
-                  <span class="shipping-label">Fecha de Envio</span>
+                  <span class="shipping-label">Fecha de Envio:</span>
                   <span class="shipping-value">${ord.fechaEnvio}</span>
                 </div>
                 <div class="shipping-field">
-                  <span class="shipping-label">Fecha Original</span>
+                  <span class="shipping-label">Fecha de Entrega Original:</span>
                   <span class="shipping-value">${ord.fechaOriginal || '—'}</span>
                 </div>
+                <div class="shipping-field">
+                  <span class="shipping-label">Fecha de Compra:</span>
+                  <span class="shipping-value">${ord.fechaCompra || '—'}</span>
+                </div>
+
 
                 <div class="shipping-field">
-                  <span class="shipping-label">Dirección</span>
+                  <span class="shipping-label">Dirección:</span>
                   <span class="shipping-value">${ord.direccion}</span>
                 </div>
                 <div class="shipping-field">
-                  <span class="shipping-label">Quien lleva</span>
+                  <span class="shipping-label">Quien lleva:</span>
                   <span class="shipping-value">${ord.quienLleva || 'Para asignar'}</span>
                 </div>
                 <div class="shipping-field">
@@ -1416,7 +1414,7 @@
               </div>
 
                 <div class="items-section-title">
-                  <span>Productos del pedido (${incluidosCount}/${ord.items.length} incluidos en bolsa · Col. O)</span>
+                  <span>Productos del pedido (${incluidosCount}/${ord.items.length} incluidos</span>
                 </div>
                 <div class="items-list">
                   ${itemsHtml || `<div style="font-size:0.82rem;color:var(--color-text-muted);">Sin ítems detallados (BOLSA-BASE excluido).</div>`}
