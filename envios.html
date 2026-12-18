@@ -691,7 +691,7 @@
       </button>
       <button type="button" class="tab-btn" id="tabBtn-pedidos" onclick="switchEnviosTab('pedidos')">
         <i data-lucide="receipt-text" style="width:15px;height:15px;"></i>
-        HISTORIAL
+        PEDIDOS
       </button>
 
     </nav>
@@ -1315,7 +1315,7 @@
           const headerMainHtml = isSinFecha
             ? `
               <div class="order-title-row">
-                <span class="order-org-name">${ord.nombreApellido}</span>
+                <span class="order-org-name">${ord.organizacion}</span>
                 <small>${ord.nombreApellido} · ${ord.orderId}</small>
                 <span class="order-org-ship">
                   <label style="padding: 5px 11px;border-radius: 999px;font-size: 0.75rem;font-weight: 800;">Asignar Fecha: </label>
