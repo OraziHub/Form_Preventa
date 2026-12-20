@@ -833,6 +833,38 @@
       return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
     }
 
+    function extractDireccionColV(obj) {
+      if (!obj || typeof obj !== "object") return "";
+      const candidates = [
+        obj.colV,
+        obj.col_v,
+        obj.v,
+        obj.V,
+        obj.direccion,
+        obj.Dirección,
+        obj.direccionEnvio,
+        obj.direccion_envio,
+        obj.direccionEntrega,
+        obj.domicilio,
+        obj.lugarEntrega
+      ];
+      for (const val of candidates) {
+        if (val !== undefined && val !== null) {
+          const clean = String(val).trim();
+          if (clean) return clean;
+        }
+      }
+      // Fallback por si el encabezado en Apps Script viene con tildes o variaciones
+      for (const [key, val] of Object.entries(obj)) {
+        const k = normalizeStr(key).replace(/[^a-z0-9]/g, "");
+        if (k === "colv" || k === "v" || k === "direccion" || k === "direcciondeenvio" || k === "direccionenvio") {
+          const clean = String(val || "").trim();
+          if (clean) return clean;
+        }
+      }
+      return "";
+    }
+
     function isExcludedItemId(idProducto) {
       const clean = normalizeStr(idProducto);
       return clean === "bolsa-base" || clean === "bag-08";
@@ -1044,6 +1076,7 @@
               nombreApellido: String(cab.nombreApellido || "").trim() || "Anónimo",
               telefono: String(cab.telefono || "").trim(),
               email: String(cab.email || "").trim(),
+              direccion: extractDireccionColV(cab) || "A coordinar",
               formaPago: String(cab.formaPago || "").trim(),
               cantBolsas: Number(cab.cantBolsas) || 1,
               totalAbonar: Number(cab.totalAbonar) || 0,
@@ -1081,6 +1114,7 @@
           normalizeStr(ped.orderId).includes(q) ||
           normalizeStr(ped.organizacion).includes(q) ||
           normalizeStr(ped.nombreApellido).includes(q) ||
+          normalizeStr(ped.direccion).includes(q) ||
           normalizeStr(ped.descripcionCompleta).includes(q) ||
           normalizeStr(ped.estadoPago).includes(q) ||
           normalizeStr(ped.formaPago).includes(q)
@@ -1126,6 +1160,10 @@
                   <div class="shipping-field shipping-field-ped">
                     <span class="shipping-label">Contacto</span>
                     <span class="shipping-value">${[ped.telefono, ped.email].filter(Boolean).join(' · ') || '—'}</span>
+                  </div>
+                  <div class="shipping-field shipping-field-ped">
+                    <span class="shipping-label">Dirección (Col. V)</span>
+                    <span class="shipping-value">${ped.direccion || 'A coordinar'}</span>
                   </div>
                   <div class="shipping-field shipping-field-ped">
                     <span class="shipping-label">Fecha / Pago</span>
@@ -1177,7 +1215,7 @@
         const rawColAA = cab.entregado !== undefined ? cab.entregado : cab.colAA;
         const entregado = parseEntregadoVal(rawColAA);
 
-        const direccion = String(cab.direccion || cab.domicilio || cab.lugarEntrega || "").trim() || "A coordinar";
+        const direccion = extractDireccionColV(cab) || "A coordinar";
 
         ordersMap[orderId] = {
           orderId,
@@ -1207,7 +1245,6 @@
         const producto = String(det.producto || "").trim();
         if (!producto) return;
 
-        // Excluir BOLSA-BASE y BAG-08 del listado de ítems visibles
         if (isExcludedItemId(idProducto)) return;
 
         const normProd = normalizeStr(producto);
@@ -1226,7 +1263,7 @@
             telefono: "",
             fechaEnvio: fechaNormalizada || SIN_FECHA_LABEL,
             fechaOriginal: "—",
-            direccion: String(det.direccion || "").trim() || "A coordinar",
+            direccion: extractDireccionColV(det) || "A coordinar",
             quienLleva: String(det.quienLleva ?? det.colZ ?? "").trim(),
             entregado: false,
             estadoEnvioRaw: "Por Armar",
@@ -1483,7 +1520,7 @@
                     <span class="shipping-value">${ord.fechaOriginal || '—'}</span>
                   </div>
                   <div class="shipping-field">
-                    <span class="shipping-label">Dirección</span>
+                    <span class="shipping-label">Dirección (Col. V)</span>
                     <span class="shipping-value">${ord.direccion}</span>
                   </div>
                   <div class="shipping-field">
