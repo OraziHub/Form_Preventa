@@ -297,6 +297,29 @@
       color: var(--color-text-muted);
     }
 
+    .cantidades-details {
+      margin-top: 6px;
+    }
+
+    .cantidades-summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--color-primary-hover);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cantidades-list {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-weight: 700;
+      color: var(--color-text-main);
+    }
+
     .orders-list {
       display: flex;
       flex-direction: column;
@@ -360,32 +383,32 @@
     }
 
     .inline-date-picker {
-  padding: 4px 8px;
-  border-radius: var(--radius-sm);
-  border: 1px solid #fde047;
-  background: #fef9c3;
-  color: var(--color-text-main);
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  outline: none;
-}
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #fde047;
+      background: #fef9c3;
+      color: var(--color-text-main);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+    }
 
     .inline-date-picker:focus {
       border-color: var(--color-primary);
       background: #ffffff;
     }
 
-  .shipping-grid {
-  display: block;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  background: #f0fdf4;
-  border: 1px solid #dcfce7;
-  border-bottom: 1px dashed #86efac;
-  padding: 8px 10px 18px;
-}
+    .shipping-grid {
+      display: block;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      background: #f0fdf4;
+      border: 1px solid #dcfce7;
+      border-bottom: 1px dashed #86efac;
+      padding: 8px 10px 18px;
+    }
 
     .shipping-field {
       display: flex;
@@ -395,15 +418,14 @@
     .shipping-field-ped .shipping-value {
       font-size: 1rem;
       font-weight: 300;
-
     }
-     .shipping-field-ped .shipping-label {
-   font-size: 0.85rem;
-  text-transform: none;
-  letter-spacing: 0.35px;
-  color: #000;
-  display: block;
-  margin: 10px 0 ;
+    .shipping-field-ped .shipping-label {
+      font-size: 0.85rem;
+      text-transform: none;
+      letter-spacing: 0.35px;
+      color: #000;
+      display: block;
+      margin: 10px 0;
     }
 
     .shipping-label {
@@ -693,7 +715,6 @@
         <i data-lucide="receipt-text" style="width:15px;height:15px;"></i>
         PEDIDOS
       </button>
-
     </nav>
 
     <div class="tab-pane active" id="pane-envios">
@@ -741,7 +762,7 @@
       </div>
     </div>
 
-        <div class="tab-pane" id="pane-pedidos">
+    <div class="tab-pane" id="pane-pedidos">
       <div class="controls-bar">
         <div class="filter-card">
           <label for="filterEstadoPagoPedidos"><i data-lucide="credit-card" style="width:14px;height:14px;"></i> Pago:</label>
@@ -765,8 +786,6 @@
         </div>
       </div>
     </div>
-
-    
   </div>
 
   <div class="toast-msg" id="toastMsg">
@@ -798,6 +817,7 @@
 
     let pedidosEnvio = [];
     let historialPedidosRaw = [];
+    let productosOrdenCatalogo = [];
     let totalPedidosPlanilla = 0;
     let openOrderIds = new Set();
 
@@ -811,6 +831,18 @@
 
     function escapeAttr(str) {
       return String(str || "").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+
+    function isExcludedItemId(idProducto) {
+      const clean = normalizeStr(idProducto);
+      return clean === "bolsa-base" || clean === "bag-08";
+    }
+
+    function stripBag08Text(text) {
+      return String(text || "")
+        .replace(/\bBAG-08\b\s*[-–·:]?\s*/gi, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
     }
 
     function formatARS(num) {
@@ -961,6 +993,14 @@
         const data = await res.json();
 
         if (data && data.status === "success") {
+          const productosCatalogo = data.productos || data.catalogo || data.listaProductos || [];
+          productosOrdenCatalogo = Array.isArray(productosCatalogo)
+            ? productosCatalogo
+                .filter(p => !isExcludedItemId(p.idProducto ?? p.id ?? p.codigo ?? ""))
+                .map(p => normalizeStr(p.producto ?? p.nombre ?? p.titulo ?? ""))
+                .filter(Boolean)
+            : [];
+
           buildEnviosOrders(data.pedidos || [], data.detallePedidos || []);
           hydrateHistorialPedidos(data.pedidos || []);
         } else {
@@ -978,12 +1018,12 @@
     function hydrateHistorialPedidos(cabeceras) {
       historialPedidosRaw = Array.isArray(cabeceras)
         ? cabeceras.map((cab, idx) => {
-            const detalleContenido = String(
+            const detalleContenido = stripBag08Text(String(
               cab.detalleContenido ?? cab.detalle_contenido_bag ?? cab.Detalle_Contenido_Bag ?? ""
-            ).trim();
-            const detalleOpcionales = String(
+            ).trim());
+            const detalleOpcionales = stripBag08Text(String(
               cab.detalleOpcionales ?? cab.detalle_opcionales ?? cab.Detalle_Opcionales ?? ""
-            ).trim();
+            ).trim());
             const estadoPago = String(
               cab.estadoPago ?? cab.estado_pago ?? cab.Estado_Pago ?? "Pendiente"
             ).trim() || "Pendiente";
@@ -1078,32 +1118,32 @@
                   <span class="item-qty-pill">${ped.cantBolsas} bolsa${ped.cantBolsas === 1 ? '' : 's'} · ${formatARS(ped.totalAbonar)}</span>
                 </div>
 
-                <div class="shipping-grid-pedido">
-                  <div class="shipping-field" style="display:none;">
+                <div class="shipping-grid">
+                  <div class="shipping-field shipping-field-ped">
                     <span class="shipping-label">Cliente</span>
                     <span class="shipping-value">${ped.nombreApellido}</span>
                   </div>
-                  <div class="shipping-field" style="display:none;">
+                  <div class="shipping-field shipping-field-ped">
                     <span class="shipping-label">Contacto</span>
                     <span class="shipping-value">${[ped.telefono, ped.email].filter(Boolean).join(' · ') || '—'}</span>
                   </div>
-                  <div class="shipping-field" style="display:none;">
+                  <div class="shipping-field shipping-field-ped">
                     <span class="shipping-label">Fecha / Pago</span>
                     <span class="shipping-value">${ped.fecha || '—'} · ${ped.formaPago || '—'}</span>
                   </div>
-                  <div class="shipping-field-ped">
+                  <div class="shipping-field shipping-field-ped">
                     <span class="shipping-label">Entrega / Envío</span>
                     <span class="shipping-value">${ped.fechaEnvio || ped.fechaEntrega || 'Sin fecha'}</span>
                   </div>
-                  <div class="shipping-field-ped" style="grid-column: 1 / -1;">
+                  <div class="shipping-field shipping-field-ped">
                     <span class="shipping-label">Detalle Contenido Bag + Opcionales</span>
                     <span class="shipping-value">${ped.descripcionCompleta}</span>
                   </div>
-                  <div class="shipping-field-ped">
+                  <div class="shipping-field shipping-field-ped">
                     <span class="shipping-label">Solicitado a / Obs.</span>
                     <span class="shipping-value">${[ped.solicitadoA, ped.observaciones].filter(Boolean).join(' · ') || '—'}</span>
                   </div>
-                  <div class="shipping-field-ped">
+                  <div class="shipping-field shipping-field-ped">
                     <span class="shipping-label">Comprobante</span>
                     <span class="shipping-value">${comprobanteLinks}</span>
                   </div>
@@ -1130,7 +1170,6 @@
 
         const rawColQ = cab.fechaOriginal ?? cab.fechaEntrega ?? cab.colQ ?? cab.q ?? "";
         const fechaOriginal = normalizeFechaEnvioColW(rawColQ) || String(rawColQ || "").trim() || "—";
-
 
         const rawColZ = cab.quienLleva ?? cab.colZ ?? cab.z ?? cab.quienEntrega ?? "";
         const quienLleva = String(rawColZ || "").trim();
@@ -1160,14 +1199,21 @@
         totalPedidosPlanilla = Object.keys(ordersMap).length;
       }
 
+      const detalleOrderIndex = new Map();
+
       detalles.forEach((det, idx) => {
         const orderId = String(det.orderId || "").trim() || "S/N";
         const idProducto = String(det.idProducto || "").trim();
         const producto = String(det.producto || "").trim();
         if (!producto) return;
 
-        // Excluir el ID BOLSA-BASE del listado de ítems visibles
-        if (normalizeStr(idProducto) === "bolsa-base") return;
+        // Excluir BOLSA-BASE y BAG-08 del listado de ítems visibles
+        if (isExcludedItemId(idProducto)) return;
+
+        const normProd = normalizeStr(producto);
+        if (!detalleOrderIndex.has(normProd)) {
+          detalleOrderIndex.set(normProd, idx);
+        }
 
         if (!ordersMap[orderId]) {
           const rawColW = det.fechaEnvio ?? det.colW ?? "";
@@ -1179,7 +1225,8 @@
             nombreApellido: String(det.nombreApellido || "").trim() || "Anónimo",
             telefono: "",
             fechaEnvio: fechaNormalizada || SIN_FECHA_LABEL,
-            direccion: String(det.direccion || "").trim() || "-",
+            fechaOriginal: "—",
+            direccion: String(det.direccion || "").trim() || "A coordinar",
             quienLleva: String(det.quienLleva ?? det.colZ ?? "").trim(),
             entregado: false,
             estadoEnvioRaw: "Por Armar",
@@ -1198,12 +1245,46 @@
         });
       });
 
+      window._detalleOrderIndex = detalleOrderIndex;
+
       pedidosEnvio = Object.values(ordersMap).map(ord => {
         ord.estadoEnvio = normalizePedidoEstado(ord.estadoEnvioRaw, ord.items);
         return ord;
       });
 
       renderEnviosView();
+    }
+
+    function getProductOrderRank(normName) {
+      if (productosOrdenCatalogo.length > 0) {
+        const idx = productosOrdenCatalogo.findIndex(p => p === normName || normName.includes(p) || p.includes(normName));
+        if (idx !== -1) return idx;
+      }
+      if (window._detalleOrderIndex && window._detalleOrderIndex.has(normName)) {
+        return productosOrdenCatalogo.length + window._detalleOrderIndex.get(normName);
+      }
+      return Number.MAX_SAFE_INTEGER;
+    }
+
+    function getGroupProductTotalsItems(groupOrders) {
+      const totalsMap = new Map();
+
+      groupOrders.forEach(ord => {
+        (ord.items || []).forEach(it => {
+          if (isExcludedItemId(it.idProducto)) return;
+          const name = String(it.producto || "").trim();
+          if (!name) return;
+          const key = normalizeStr(name);
+          const prev = totalsMap.get(key) || { label: name, qty: 0, rank: getProductOrderRank(key) };
+          prev.qty += Number(it.cantidad) || 0;
+          totalsMap.set(key, prev);
+        });
+      });
+
+      return Array.from(totalsMap.values()).sort((a, b) => {
+        if (a.rank !== b.rank) return a.rank - b.rank;
+        return a.label.localeCompare(b.label, 'es');
+      });
     }
 
     function renderEnviosView() {
@@ -1268,8 +1349,8 @@
       container.innerHTML = sortedDates.map(fechaKey => {
         const groupOrders = groupsMap[fechaKey];
         const isSinFecha = fechaKey === SIN_FECHA_LABEL;
-        const groupListos = groupOrders.filter(o => o.estadoEnvio === "Listo para enviar").length;
         const groupEntregados = groupOrders.filter(o => o.entregado).length;
+        const productTotalsItems = getGroupProductTotalsItems(groupOrders);
 
         const cardsHtml = groupOrders.map(ord => {
           const isOpen = openOrderIds.has(ord.orderId);
@@ -1296,6 +1377,7 @@
             return `
               <div class="item-row">
                 <div class="item-row-left">
+                  ${it.idProducto ? `<span class="item-code">${it.idProducto}</span>` : ''}
                   <span class="item-title">${it.producto}</span>
                 </div>
                 <div class="item-row-right">
@@ -1315,39 +1397,49 @@
           const headerMainHtml = isSinFecha
             ? `
               <div class="order-title-row">
+                <span class="order-id-pill">${ord.orderId}</span>
                 <span class="order-org-name">${ord.organizacion}</span>
-                <small>${ord.nombreApellido} · ${ord.orderId}</small>
                 <span class="order-org-ship">
                   <label style="padding: 5px 11px;border-radius: 999px;font-size: 0.75rem;font-weight: 800;">Asignar Fecha: </label>
-                <input
-                  type="date"
-                  class="inline-date-picker"
-                  aria-label="Asignar fecha de envio a ${escapeAttr(ord.organizacion)}"
-                  value="${dmyToIsoDate(ord.fechaEnvio)}"
-                  onclick="event.stopPropagation()"
-                  onchange="asignarFechaEnvio('${escapeAttr(ord.orderId)}', this.value)"
-                >
+                  <input
+                    type="date"
+                    class="inline-date-picker"
+                    aria-label="Asignar fecha de envio a ${escapeAttr(ord.organizacion)}"
+                    value="${dmyToIsoDate(ord.fechaEnvio)}"
+                    onclick="event.stopPropagation()"
+                    onchange="asignarFechaEnvio('${escapeAttr(ord.orderId)}', this.value)"
+                  >
                 </span>
-
+                <span class="badge-armado ${esListo ? 'badge-listo-enviar' : 'badge-por-armar'}">
+                  <i data-lucide="${esListo ? 'check-circle-2' : 'clock'}" style="width:12px;height:12px;"></i>
+                  ${ord.estadoEnvio}
+                </span>
               </div>
             `
             : `
               <div class="order-title-row">
-               <span class="badge-armado ${esListo ? 'badge-listo-enviar' : 'badge-por-armar'}">
-                  <i data-lucide="${esListo ? 'check-circle-2' : 'clock'}" style="width:12px;height:12px;"></i>
-                  <span style="display:none">${ord.estadoEnvio}</span>
-                </span>
+                <span class="order-id-pill">${ord.orderId}</span>
                 <span class="order-org-name">${ord.organizacion}</span>
-                <small> · ${ord.nombreApellido} · ${ord.orderId}</small>
+                <span class="badge-armado ${esListo ? 'badge-listo-enviar' : 'badge-por-armar'}">
+                  <i data-lucide="${esListo ? 'check-circle-2' : 'clock'}" style="width:12px;height:12px;"></i>
+                  ${ord.estadoEnvio}
+                </span>
               </div>
-
-              
             `;
 
           const actionsBarHtml = isSinFecha
             ? `
+              <i data-lucide="chevron-down" class="chevron-icon" style="width:18px;height:18px;"></i>
             `
             : `
+              <input
+                type="date"
+                class="inline-date-picker"
+                aria-label="Cambiar fecha de envio de ${escapeAttr(ord.organizacion)}"
+                value="${dmyToIsoDate(ord.fechaEnvio)}"
+                onchange="asignarFechaEnvio('${escapeAttr(ord.orderId)}', this.value)"
+              >
+
               <select
                 class="courier-select"
                 aria-label="Para asignar quien lleva (Columna Z)"
@@ -1364,6 +1456,8 @@
                 >
                 Entregado
               </label>
+
+              <i data-lucide="chevron-down" class="chevron-icon" style="width:18px;height:18px;"></i>
             `;
 
           return `
@@ -1376,48 +1470,37 @@
                 <div class="order-actions-bar" onclick="event.stopPropagation()">
                   ${actionsBarHtml}
                 </div>
-
-
-                <i data-lucide="chevron-down" class="chevron-icon" style="width:18px;height:18px;"></i>
-
               </div>
 
               <div class="order-items-wrap">
-
-              <div class="shipping-grid">
-                <div class="shipping-field">
-                  <span class="shipping-label">Fecha de Envio:</span>
-                  <span class="shipping-value">${ord.fechaEnvio}</span>
+                <div class="shipping-grid">
+                  <div class="shipping-field">
+                    <span class="shipping-label">Fecha de Envio</span>
+                    <span class="shipping-value">${ord.fechaEnvio}</span>
+                  </div>
+                  <div class="shipping-field">
+                    <span class="shipping-label">Fecha Original</span>
+                    <span class="shipping-value">${ord.fechaOriginal || '—'}</span>
+                  </div>
+                  <div class="shipping-field">
+                    <span class="shipping-label">Dirección</span>
+                    <span class="shipping-value">${ord.direccion}</span>
+                  </div>
+                  <div class="shipping-field">
+                    <span class="shipping-label">Quien lleva</span>
+                    <span class="shipping-value">${ord.quienLleva || 'Para asignar'}</span>
+                  </div>
+                  <div class="shipping-field">
+                    <span class="shipping-label">Entregado</span>
+                    <span class="shipping-value">${ord.entregado ? 'SI' : '—'}</span>
+                  </div>
                 </div>
-                <div class="shipping-field">
-                  <span class="shipping-label">Fecha de Entrega Original:</span>
-                  <span class="shipping-value">${ord.fechaOriginal || '—'}</span>
-                </div>
-                <div class="shipping-field">
-                  <span class="shipping-label">Fecha de Compra:</span>
-                  <span class="shipping-value">${ord.fechaCompra || '—'}</span>
-                </div>
-
-
-                <div class="shipping-field">
-                  <span class="shipping-label">Dirección:</span>
-                  <span class="shipping-value">${ord.direccion}</span>
-                </div>
-                <div class="shipping-field">
-                  <span class="shipping-label">Quien lleva:</span>
-                  <span class="shipping-value">${ord.quienLleva || 'Para asignar'}</span>
-                </div>
-                <div class="shipping-field">
-                  <span class="shipping-label">Entregado</span>
-                  <span class="shipping-value">${ord.entregado ? 'SI' : '—'}</span>
-                </div>
-              </div>
 
                 <div class="items-section-title">
-                  <span>Productos del pedido (${incluidosCount}/${ord.items.length} incluidos</span>
+                  <span>Productos del pedido (${incluidosCount}/${ord.items.length} incluidos en bolsa · Col. O)</span>
                 </div>
                 <div class="items-list">
-                  ${itemsHtml || `<div style="font-size:0.82rem;color:var(--color-text-muted);">Sin ítems detallados (BOLSA-BASE excluido).</div>`}
+                  ${itemsHtml || `<div style="font-size:0.82rem;color:var(--color-text-muted);">Sin ítems detallados (BOLSA-BASE / BAG-08 excluidos).</div>`}
                 </div>
               </div>
             </div>
@@ -1433,6 +1516,14 @@
               </div>
               <div class="date-group-meta">
                 ${groupOrders.length} pedido${groupOrders.length > 1 ? 's' : ''} · ${groupEntregados} entregado${groupEntregados === 1 ? '' : 's'}
+                ${productTotalsItems.length ? `
+                  <details class="cantidades-details" onclick="event.stopPropagation()">
+                    <summary class="cantidades-summary">Ver Cantidades</summary>
+                    <div class="cantidades-list">
+                      ${productTotalsItems.map(entry => `<div class="cantidades-line">${entry.qty} de ${entry.label}</div>`).join('')}
+                    </div>
+                  </details>
+                ` : ''}
               </div>
             </div>
             <div class="orders-list">
@@ -1454,6 +1545,14 @@
 
       ord.fechaEnvio = fechaDmy;
       addFechaToFilterSelect(fechaDmy);
+
+      const histPedido = historialPedidosRaw.find(p => p.orderId === orderId);
+      if (histPedido) {
+        histPedido.fechaEnvio = fechaDmy;
+        histPedido.fechaEntrega = fechaDmy;
+        renderPedidosHistorialView();
+      }
+
       renderEnviosView();
       showToast(`Fecha ${fechaDmy} asignada y añadida a los filtros`);
 
@@ -1569,7 +1668,6 @@
     }
 
     loadEnviosData();
-    
   </script>
 </body>
 </html>
